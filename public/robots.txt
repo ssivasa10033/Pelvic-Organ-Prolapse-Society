@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Netlify deploy previews and branch builds should not be indexed. They are
+# served from their own hostnames and carry their own robots rules, so the
+# only sitemap advertised here is the production one.
+Sitemap: https://pelvicorganprolapsesupport.netlify.app/sitemap-index.xml

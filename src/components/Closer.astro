@@ -1,0 +1,34 @@
+---
+/** The two closing calls to action that end every page. */
+import { GROUP_URL } from "../config";
+import { url } from "../lib/url";
+---
+
+<aside class="closer" aria-label="Next steps">
+  <div class="closer-inner">
+    <div class="closer-col">
+      <span class="label">Before anything else</span>
+      <h2>Talk to someone who can examine you</h2>
+      <p>
+        Nothing on this site replaces your own doctor, gynecologist, or pelvic health
+        physiotherapist. If something here sounds like you, book the appointment. No symptom is too
+        small or too embarrassing to mention.
+      </p>
+      <a class="btn" href={url("/symptoms/")}>
+        Check your symptoms
+      </a>
+    </div>
+    <div class="closer-col">
+      <span class="label">And when you are ready</span>
+      <h2>You do not have to figure this out alone</h2>
+      <p>
+        Our free, private Facebook community is full of women who understand, because they have
+        lived it. Questions welcome. Judgment never.
+      </p>
+      <a class="btn" href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+        Join the community
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</aside>

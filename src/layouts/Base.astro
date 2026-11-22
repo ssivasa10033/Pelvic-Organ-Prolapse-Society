@@ -7,134 +7,145 @@ import "@fontsource/fraunces/600.css";
 import "@fontsource/fraunces/700.css";
 import "../styles/global.css";
 
-const { title, description, current = "" } = Astro.props;
-const nav = [
-  ["/", "Home"],
-  ["/understanding/", "Understanding"],
-  ["/symptoms/", "Symptoms"],
-  ["/treatment/", "Treatment"],
-  ["/questions/", "Questions"],
-  ["/community/", "Community"],
-  ["/resources/", "Resources"],
-  ["/about/", "About"],
-  ["/contact/", "Contact"],
-];
-const GROUP_URL = "https://www.facebook.com/share/g/14jtya1TGU2/";
+import Seo from "../components/Seo.astro";
+import UtilityBar from "../components/UtilityBar.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Closer from "../components/Closer.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import { SITE } from "../config";
+import { url } from "../lib/url";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects for this page. */
+  schema?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** Set false on utility pages (404, privacy) where the community call
+   *  to action would be out of place. */
+  showCloser?: boolean;
+}
+
+const { title, description, schema, noindex, showCloser = true } = Astro.props;
 ---
+
 <!doctype html>
-<html lang="en">
+<html lang={SITE.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} &middot; Pelvic Organ Prolapse Support Society</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
     <meta name="theme-color" content="#1d3327" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <link rel="sitemap" href={url("/sitemap-index.xml")} />
+
+    <Seo title={title} description={description} schema={schema} noindex={noindex} />
+
     <script is:inline>
+      // Runs before first paint so the reader's saved text size and colour
+      // scheme are already applied, with no flash of the default. Also marks
+      // the document as scripting-capable, which the nav toggle depends on.
       (function () {
-        var s = localStorage.getItem("popss-size");
-        if (s) document.documentElement.className = s;
+        var root = document.documentElement;
+        root.classList.add("js");
+        try {
+          var size = localStorage.getItem("popss-size");
+          if (size) root.classList.add(size);
+          var theme = localStorage.getItem("popss-theme");
+          if (theme === "dark") root.setAttribute("data-theme", "dark");
+          else if (theme === "light") root.setAttribute("data-theme", "light");
+        } catch (e) {
+          /* private mode or blocked storage: fall back to defaults */
+        }
       })();
     </script>
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="utility">
-      <div class="utility-inner">
-        <span class="utility-note">A free community resource</span>
-        <div class="text-size" id="text-size">
-          <span aria-hidden="true">Text size</span>
-          <button type="button" data-size="" aria-pressed="true" aria-label="Standard text size">A</button>
-          <button type="button" data-size="size-1" aria-pressed="false" aria-label="Larger text size">A</button>
-          <button type="button" data-size="size-2" aria-pressed="false" aria-label="Largest text size">A</button>
-        </div>
-      </div>
-    </div>
+  <body>
+    <a class="skip-link" href="#main">
+      Skip to main content
+    </a>
+
+    <UtilityBar />
 
     <header class="site-header">
-      <a class="brand" href="/">Pelvic Organ Prolapse<br />Support Society</a>
+      <a class="brand" href={url("/")}>
+        Pelvic Organ Prolapse
+        <br />
+        Support Society
+      </a>
       <div class="brand-rule" aria-hidden="true"></div>
       <p class="brand-sub">Information &middot; Answers &middot; Community</p>
     </header>
 
-    <nav class="site-nav" aria-label="Main">
-      <div class="nav-inner">
-        {nav.map(([href, label]) => (
-          <a href={href} aria-current={current === href ? "page" : undefined}>{label}</a>
-        ))}
-      </div>
-    </nav>
+    <SiteNav />
 
     <main id="main">
       <slot />
     </main>
 
-    <div class="closer">
-      <div class="closer-inner">
-        <div class="closer-col">
-          <span class="label">Before anything else</span>
-          <h2>Talk to someone who can examine you</h2>
-          <p>
-            Nothing on this site replaces your own doctor, gynecologist, or
-            pelvic health physiotherapist. If something here sounds like you,
-            book the appointment. No symptom is too small or too embarrassing
-            to mention.
-          </p>
-        </div>
-        <div class="closer-col">
-          <span class="label">And when you are ready</span>
-          <h2>You do not have to figure this out alone</h2>
-          <p>
-            Our free, private Facebook community is full of women who
-            understand, because they have lived it. Questions welcome.
-            Judgment never.
-          </p>
-          <a class="btn" href={GROUP_URL} rel="noopener">Join the community</a>
-        </div>
-      </div>
-    </div>
+    {showCloser && <Closer />}
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="disclaimer">
-          <strong>Please read:</strong> the information on this website is
-          provided for general education and awareness. It is not medical
-          advice, and it is not a substitute for diagnosis, treatment, or
-          guidance from a qualified healthcare provider. Every person's
-          situation is different, so please talk to your doctor about your own
-          health. If you are experiencing severe pain, heavy bleeding, fever
-          after surgery, or inability to urinate, seek medical care right away.
-        </p>
-        <p class="colophon">
-          &copy; 2026 Pelvic Organ Prolapse Support Society
-          &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href={GROUP_URL} rel="noopener">Facebook group</a>
-        </p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <script is:inline>
       (function () {
-        var wrap = document.getElementById("text-size");
-        if (!wrap) return;
-        var buttons = wrap.querySelectorAll("button");
-        function apply(cls) {
-          document.documentElement.className = cls;
-          localStorage.setItem("popss-size", cls);
-          buttons.forEach(function (b) {
-            b.setAttribute("aria-pressed", String(b.dataset.size === cls));
-          });
+        var root = document.documentElement;
+
+        function save(key, value) {
+          try {
+            localStorage.setItem(key, value);
+          } catch (e) {
+            /* storage unavailable: the choice applies for this page only */
+          }
         }
-        buttons.forEach(function (b) {
-          b.addEventListener("click", function () { apply(b.dataset.size); });
-        });
-        var saved = localStorage.getItem("popss-size") || "";
-        buttons.forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b.dataset.size === saved));
-        });
+
+        // Text size. The class drives --step in global.css, which scales the
+        // root font size, so ch and rem based measures scale with it.
+        var wrap = document.getElementById("text-size");
+        if (wrap) {
+          var buttons = Array.prototype.slice.call(wrap.querySelectorAll("button"));
+          var current = "";
+          if (root.classList.contains("size-1")) current = "size-1";
+          if (root.classList.contains("size-2")) current = "size-2";
+
+          var sync = function (cls) {
+            buttons.forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b.dataset.size === cls));
+            });
+          };
+
+          buttons.forEach(function (b) {
+            b.addEventListener("click", function () {
+              var cls = b.dataset.size;
+              root.classList.remove("size-1", "size-2");
+              if (cls) root.classList.add(cls);
+              save("popss-size", cls);
+              sync(cls);
+            });
+          });
+          sync(current);
+        }
+
+        // Colour scheme. Default follows the operating system; the toggle
+        // pins an explicit choice and remembers it.
+        var contrast = document.getElementById("contrast-toggle");
+        if (contrast) {
+          var prefersDark = window.matchMedia("(prefers-color-scheme: dark)");
+          var isDark = function () {
+            var set = root.getAttribute("data-theme");
+            return set ? set === "dark" : prefersDark.matches;
+          };
+          var syncContrast = function () {
+            contrast.setAttribute("aria-pressed", String(isDark()));
+          };
+          contrast.addEventListener("click", function () {
+            var next = isDark() ? "light" : "dark";
+            root.setAttribute("data-theme", next);
+            save("popss-theme", next);
+            syncContrast();
+          });
+          syncContrast();
+        }
       })();
     </script>
   </body>

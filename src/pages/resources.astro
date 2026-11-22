@@ -1,41 +1,122 @@
 ---
 import Base from "../layouts/Base.astro";
+import { SITE } from "../config";
+import { absolute } from "../lib/url";
+
+/**
+ * Resources are data so the list stays easy to audit and reorder, and so
+ * the structured data below cannot drift from what is on the page.
+ * Every link here was checked as reachable; see docs/CONTENT.md for how
+ * to re-check them.
+ */
+const groups = [
+  {
+    heading: "Support and advocacy",
+    items: [
+      {
+        href: "https://pelvicorganprolapsesupport.org/",
+        name: "APOPS, the Association for Pelvic Organ Prolapse Support",
+        note: "Global nonprofit advocacy, education, and support forums.",
+      },
+      {
+        href: "https://www.yourpelvicfloor.org/",
+        name: "Your Pelvic Floor",
+        note: "Plain language patient leaflets from the International Urogynecological Association, in many languages.",
+      },
+    ],
+  },
+  {
+    heading: "Medical reference",
+    items: [
+      {
+        href: "https://my.clevelandclinic.org/health/diseases/24046-pelvic-organ-prolapse",
+        name: "Cleveland Clinic: Pelvic Organ Prolapse",
+        note: "A clear overview of types, causes, and treatment options.",
+      },
+      {
+        href: "https://www.acog.org/womens-health/faqs/pelvic-support-problems",
+        name: "ACOG: Pelvic Support Problems",
+        note: "Patient FAQ from the American College of Obstetricians and Gynecologists.",
+      },
+      {
+        href: "https://www.nhs.uk/conditions/pelvic-organ-prolapse/",
+        name: "NHS: Pelvic organ prolapse",
+        note: "Short, readable, and free of advertising. Useful wherever you live.",
+      },
+    ],
+  },
+  {
+    heading: "Finding care",
+    items: [
+      {
+        href: "https://pelvichealthsolutions.ca/find-a-health-care-professional",
+        name: "Find a Health Care Professional",
+        note: "A directory for finding a pelvic health physiotherapist near you.",
+      },
+      {
+        href: "https://menopause.org/",
+        name: "The Menopause Society",
+        note: "Evidence based information on hormone therapy, and a directory of menopause informed providers.",
+      },
+    ],
+  },
+];
+
+const schema = [
+  {
+    "@type": "CollectionPage",
+    "@id": `${absolute("/resources/", SITE.url)}#page`,
+    name: "Resources",
+    url: absolute("/resources/", SITE.url),
+    hasPart: groups.flatMap((g) =>
+      g.items.map((i) => ({ "@type": "WebPage", name: i.name, url: i.href })),
+    ),
+  },
+];
 ---
+
 <Base
   title="Resources"
-  description="Trusted organizations and further reading on pelvic organ prolapse."
-  current="/resources/"
+  description="Trusted organizations and further reading on pelvic organ prolapse, all free to read and checked for accuracy."
+  schema={schema}
 >
   <div class="narrow">
     <span class="label">Further reading</span>
     <h1>Where to keep learning</h1>
     <p>
-      We link only to established medical organizations and patient advocacy
-      groups. If a site is selling you something alongside its advice, read it
-      with more care.
+      We link only to established medical organizations and patient advocacy groups. Everything here
+      is free to read. If a site is selling you something alongside its advice, read it with more
+      care.
     </p>
 
-    <ul class="spaced">
-      <li>
-        <strong><a href="https://pelvicorganprolapsesupport.org/" rel="noopener">APOPS, the Association for Pelvic Organ Prolapse Support</a></strong><br />
-        Global nonprofit advocacy, education, and support forums.
-      </li>
-      <li>
-        <strong><a href="https://www.yourpelvicfloor.org/" rel="noopener">Your Pelvic Floor</a></strong>, from the International Urogynecological Association<br />
-        Plain language patient leaflets in many languages.
-      </li>
-      <li>
-        <strong>Cleveland Clinic and Mayo Clinic patient libraries</strong><br />
-        Clear articles on prolapse, pessaries, and surgical procedures.
-      </li>
-      <li>
-        <strong><a href="https://pelvichealthsolutions.ca/find-a-health-care-professional" rel="noopener">Find a Health Care Professional, from Pelvic Health Solutions</a></strong><br />
-        A directory for finding a pelvic health physiotherapist near you.
-      </li>
-      <li>
-        <strong><a href="https://menopause.org/" rel="noopener">The Menopause Society</a></strong><br />
-        Evidence based information on hormone therapy and menopause.
-      </li>
-    </ul>
+    {groups.map((group) => (
+      <>
+        <h2>{group.heading}</h2>
+        <ul class="spaced">
+          {group.items.map((item) => (
+            <li>
+              <strong>
+                <a href={item.href} rel="noopener noreferrer" target="_blank">
+                  {item.name}
+                </a>
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </strong>
+              <br />
+              {item.note}
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+
+    <div class="panel">
+      <h2>A note on what you read online</h2>
+      <p>
+        Prolapse attracts a lot of marketing. Be careful with anything that promises to reverse
+        prolapse without a clinician, sells a device or supplement as a cure, or uses frightening
+        language to push you toward a purchase. Good information is calm, cites its sources, and
+        tells you when the evidence is uncertain.
+      </p>
+    </div>
   </div>
 </Base>

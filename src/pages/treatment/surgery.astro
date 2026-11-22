@@ -1,77 +1,105 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { url } from "../../lib/url";
+import Breadcrumb from "../../components/Breadcrumb.astro";
+import PageNav from "../../components/PageNav.astro";
+import Reviewed from "../../components/Reviewed.astro";
+import { SITE, TREATMENT_SEQUENCE, LAST_REVIEWED } from "../../config";
+import { absolute } from "../../lib/url";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/treatment/", label: "Treatment" },
+  { label: "Understanding surgery" },
+];
+
+const schema = [
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${absolute("/treatment/surgery/", SITE.url)}#page`,
+    name: "Understanding surgery",
+    url: absolute("/treatment/surgery/", SITE.url),
+    lastReviewed: LAST_REVIEWED,
+    reviewedBy: { "@id": `${SITE.url}/#organization` },
+    about: { "@type": "MedicalCondition", name: "Pelvic organ prolapse" },
+  },
+  {
+    "@type": "BreadcrumbList",
+    itemListElement: trail.map((t, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: t.label,
+      ...(t.href ? { item: absolute(t.href, SITE.url) } : {}),
+    })),
+  },
+];
 ---
+
 <Base
   title="Understanding surgery"
   description="Reconstructive versus obliterative prolapse surgery, and what colpocleisis really involves, explained plainly."
-  current="/treatment/"
+  schema={schema}
 >
   <div class="narrow">
-    <p class="crumb"><a href="/treatment/">Treatment</a> &rsaquo; Understanding surgery</p>
+    <Breadcrumb trail={trail} />
     <h1>Understanding surgery</h1>
+    <Reviewed />
     <p>
-      If non-surgical options have not given you enough relief, or your prolapse
-      is severe, surgery may be on the table. Surgeons take one of two
-      fundamentally different approaches, and once you understand the
-      difference, every conversation with your surgeon gets clearer.
+      If non-surgical options have not given you enough relief, or your prolapse is severe, surgery
+      may be on the table. Surgeons take one of two fundamentally different approaches, and once you
+      understand the difference, every conversation with your surgeon gets clearer.
     </p>
 
     <h2>Reconstructive surgery, or restoring the anatomy</h2>
     <p>
-      Reconstructive procedures put the organs back where they belong and
-      rebuild the support underneath them, preserving the full function of the
-      vagina, intercourse included. Which procedure you are offered depends on
-      which organs have prolapsed. Common ones include anterior repair, also
-      called colporrhaphy, for a cystocele; posterior repair for a rectocele;
-      and apical suspension procedures such as sacrocolpopexy or sacrospinous
-      fixation for uterine or vault prolapse. Most are done through the vagina
-      or laparoscopically.
+      Reconstructive procedures put the organs back where they belong and rebuild the support
+      underneath them, preserving the full function of the vagina, intercourse included. Which
+      procedure you are offered depends on which organs have prolapsed. Common ones include anterior
+      repair, also called colporrhaphy, for a cystocele; posterior repair for a rectocele; and
+      apical suspension procedures such as sacrocolpopexy or sacrospinous fixation for uterine or
+      vault prolapse. Most are done through the vagina or laparoscopically.
     </p>
     <p>
-      This works for most women. It is bigger surgery than the obliterative
-      option below, though, and no repair comes with a lifetime guarantee. The
-      honest numbers are
-      on the <a href="/treatment/recurrence/">recurrence page</a>.
+      This works for most women. It is bigger surgery than the obliterative option below, though,
+      and no repair comes with a lifetime guarantee. The honest numbers are on the{" "}
+      <a href={url("/treatment/recurrence/")}>recurrence page</a>.
     </p>
 
     <h2>Obliterative surgery, or colpocleisis</h2>
     <p>
-      Colpocleisis takes a completely different route. Rather than rebuilding
-      the support, the surgeon sews the front and back walls of the vagina
-      together, closing most of the vaginal canal so the pelvic organs
-      physically cannot descend. The name comes from Greek: <em>kolpos</em>,
-      meaning hollow, and <em>cleisis</em>, meaning closure.
+      Colpocleisis takes a completely different route. Rather than rebuilding the support, the
+      surgeon sews the front and back walls of the vagina together, closing most of the vaginal
+      canal so the pelvic organs physically cannot descend. The name comes from Greek:{" "}
+      <em>kolpos</em>, meaning hollow, and <em>cleisis</em>, meaning closure.
     </p>
 
     <h3>Who it is for</h3>
     <p>
-      Colpocleisis is usually offered to older women with advanced prolapse who
-      are certain they no longer want vaginal intercourse, often women for whom
-      a longer reconstructive operation would carry real risk because of age or
-      other health conditions. It is shorter and less invasive, typically about
-      an hour.
+      Colpocleisis is usually offered to older women with advanced prolapse who are certain they no
+      longer want vaginal intercourse, often women for whom a longer reconstructive operation would
+      carry real risk because of age or other health conditions. It is shorter and less invasive,
+      typically about an hour.
     </p>
 
     <h3>The trade offs, stated plainly</h3>
     <p>
-      After colpocleisis, vaginal intercourse is permanently no longer possible,
-      and access to the cervix for Pap tests becomes limited. That is why the
-      decision deserves unhurried discussion, sometimes with a partner in the
-      room. The vulva, the clitoris, and the external anatomy are not changed.
+      After colpocleisis, vaginal intercourse is permanently no longer possible, and access to the
+      cervix for Pap tests becomes limited. That is why the decision deserves unhurried discussion,
+      sometimes with a partner in the room. The vulva, the clitoris, and the external anatomy are
+      not changed.
     </p>
 
     <div class="panel">
       <h3>What the research shows</h3>
       <p>
-        For the right candidate the results are excellent. In recent studies
-        roughly 95 percent of women had a successful anatomical result,
-        satisfaction ran high, symptom scores improved dramatically, and regret
-        was rare, under 7 percent. In one study none of the regret related to
-        sexual function at all.
+        For the right candidate the results are excellent. In recent studies roughly 95 percent of
+        women had a successful anatomical result, satisfaction ran high, symptom scores improved
+        dramatically, and regret was rare, under 7 percent. In one study none of the regret related
+        to sexual function at all.
       </p>
       <p>
-        For a woman who has struggled with severe prolapse for years, many in
-        our community describe it as life changing relief.
+        For a woman who has struggled with severe prolapse for years, many in our community describe
+        it as life changing relief.
       </p>
     </div>
 
@@ -86,7 +114,12 @@ import Base from "../../layouts/Base.astro";
     </ul>
 
     <p class="actions" style="margin-top:2rem;">
-      <a class="btn btn--quiet" href="/treatment/recovery/">Next: recovery after surgery</a>
+      <a class="btn btn--quiet" href={url("/treatment/recovery/")}>
+        Next: recovery after surgery
+      </a>
     </p>
+  </div>
+  <div class="narrow">
+    <PageNav sequence={TREATMENT_SEQUENCE} current="/treatment/surgery/" />
   </div>
 </Base>

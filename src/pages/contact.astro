@@ -1,28 +1,63 @@
 ---
 import Base from "../layouts/Base.astro";
-const GROUP_URL = "https://www.facebook.com/share/g/14jtya1TGU2/";
-const EMAIL = "contact@popsupport.org";
+import { GROUP_URL, ADMIN_EMAIL, ADMIN_EMAIL_CONFIGURED, SITE } from "../config";
+import { url, absolute } from "../lib/url";
+
+/**
+ * Netlify Forms.
+ *
+ * Netlify detects forms by parsing deployed HTML at build time. Astro
+ * prerenders this page, so the markup below is what gets detected: no
+ * separate detection stub is needed.
+ *
+ * Two submission paths, deliberately:
+ *   with script     fetch() POST, so the reader stays on the page and gets
+ *                   inline validation and an inline confirmation
+ *   without script  a normal form POST, which Netlify accepts and then
+ *                   redirects to the action below
+ */
+const TOPICS = [
+  "A question about the Facebook group",
+  "Reporting a problem with this website",
+  "A correction to the information here",
+  "Media or partnership enquiry",
+  "Something else",
+];
+
+const schema = [
+  {
+    "@type": "ContactPage",
+    "@id": `${absolute("/contact/", SITE.url)}#page`,
+    name: "Contact the admins",
+    url: absolute("/contact/", SITE.url),
+  },
+];
 ---
+
 <Base
   title="Contact the admins"
   description="Send a private message to the admins of the Pelvic Organ Prolapse Support Society."
-  current="/contact/"
+  schema={schema}
 >
   <div class="narrow">
     <span class="label">Contact</span>
     <h1>Contact the admins</h1>
     <p>
-      For questions about prolapse, symptoms or treatment,
-      our <a href={GROUP_URL} rel="noopener">Facebook group</a> is the best place
-      to ask. Members who have been through it can share what helped them.
+      For questions about prolapse, symptoms or treatment, our{" "}
+      <a href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+        Facebook group
+      </a>{" "}
+      is the best place to ask. Members who have been through it can share what helped them.
     </p>
-    <p>
-      If you need to reach the group admins privately, use this form.
-    </p>
+    <p>If you need to reach the group admins privately, use this form.</p>
 
     <p class="privacy-note">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
-      Messages go only to the group admins. We can't give medical advice. For anything to do with your health, contact your healthcare provider.
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="2"></rect>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"></path>
+      </svg>
+      Messages go only to the group admins. We cannot give medical advice. For anything to do with
+      your health, contact your healthcare provider.
     </p>
 
     <form
@@ -30,59 +65,197 @@ const EMAIL = "contact@popsupport.org";
       class="contact-form"
       name="contact"
       method="POST"
+      action={url("/thank-you/")}
       data-netlify="true"
       netlify-honeypot="bot-field"
+      novalidate
     >
       <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="subject" value="New message from popsupport.org" />
+
       <p class="visually-hidden" aria-hidden="true">
-        <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        <label>
+          Leave this empty
+          <input name="bot-field" tabindex="-1" autocomplete="off" />
+        </label>
       </p>
 
       <div class="field">
-        <label for="contact-name">Name <span class="req">(required)</span></label>
-        <input id="contact-name" name="name" type="text" autocomplete="name" required />
+        <label for="contact-name">
+          Name <span class="req">(required)</span>
+        </label>
+        <input
+          id="contact-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength="100"
+          aria-describedby="err-name"
+        />
+        <span class="field-error" id="err-name"></span>
       </div>
+
       <div class="field">
-        <label for="contact-email">Email <span class="req">(required)</span></label>
-        <input id="contact-email" name="email" type="email" autocomplete="email" required />
+        <label for="contact-email">
+          Email <span class="req">(required)</span>
+        </label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+          aria-describedby="hint-email err-email"
+        />
+        <span class="hint" id="hint-email">
+          So we can reply. We never share it or add you to a list.
+        </span>
+        <span class="field-error" id="err-email"></span>
       </div>
+
       <div class="field">
-        <label for="contact-message">Message <span class="req">(required)</span></label>
-        <textarea id="contact-message" name="message" rows="7" required></textarea>
+        <label for="contact-topic">What is this about?</label>
+        <select id="contact-topic" name="topic">
+          {TOPICS.map((t) => (
+            <option value={t}>{t}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="contact-message">
+          Message <span class="req">(required)</span>
+        </label>
+        <textarea
+          id="contact-message"
+          name="message"
+          rows="7"
+          required
+          maxlength="4000"
+          aria-describedby="count-message err-message"
+        ></textarea>
+        <span class="char-count" id="count-message">
+          0 of 4000 characters
+        </span>
+        <span class="field-error" id="err-message"></span>
       </div>
 
       <p class="actions">
-        <button type="submit" class="btn">Send message</button>
+        <button type="submit" class="btn">
+          Send message
+        </button>
       </p>
 
-      <div id="contact-status" class="form-status" aria-live="polite"></div>
+      <div
+        id="contact-status"
+        class="form-status"
+        role="status"
+        aria-live="polite"
+        tabindex="-1"
+      ></div>
     </form>
 
-    <p class="form-alt">
-      Prefer email? <a href={"mailto:" + EMAIL}>{EMAIL}</a>
-    </p>
+    {ADMIN_EMAIL_CONFIGURED && (
+      <p class="form-alt">
+        Prefer email? <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>
+      </p>
+    )}
   </div>
 
-  <script is:inline define:vars={{ EMAIL }}>
+  <script is:inline define:vars={{ ADMIN_EMAIL, ADMIN_EMAIL_CONFIGURED }}>
     (function () {
       var form = document.getElementById("contact");
       if (!form) return;
+
       var button = form.querySelector('button[type="submit"]');
       var status = document.getElementById("contact-status");
+      var message = document.getElementById("contact-message");
+      var counter = document.getElementById("count-message");
+
+      // Validation lives here rather than relying on the browser's native
+      // bubbles, which are not announced consistently by screen readers and
+      // vanish on blur. Each message is tied to its field by aria-describedby.
+      var RULES = {
+        "contact-name": function (v) {
+          if (!v.trim()) return "Please enter your name.";
+          return "";
+        },
+        "contact-email": function (v) {
+          if (!v.trim()) return "Please enter your email address.";
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()))
+            return "That does not look like an email address. Please check it.";
+          return "";
+        },
+        "contact-message": function (v) {
+          if (!v.trim()) return "Please write a message.";
+          if (v.trim().length < 10) return "Please add a little more detail.";
+          return "";
+        },
+      };
+
+      function validate(id, showError) {
+        var field = document.getElementById(id);
+        var err = document.getElementById("err-" + id.replace("contact-", ""));
+        var msg = RULES[id](field.value);
+        if (showError) {
+          err.textContent = msg;
+          field.setAttribute("aria-invalid", msg ? "true" : "false");
+        }
+        return !msg;
+      }
+
+      Object.keys(RULES).forEach(function (id) {
+        var field = document.getElementById(id);
+        // Validate on blur, then live once a field is already in error, so
+        // the reader sees the error clear as they fix it.
+        field.addEventListener("blur", function () {
+          validate(id, true);
+        });
+        field.addEventListener("input", function () {
+          if (field.getAttribute("aria-invalid") === "true") validate(id, true);
+        });
+      });
+
+      if (message && counter) {
+        var max = Number(message.getAttribute("maxlength"));
+        var updateCount = function () {
+          counter.textContent = message.value.length + " of " + max + " characters";
+        };
+        message.addEventListener("input", updateCount);
+        updateCount();
+      }
 
       function show(kind, html) {
         status.className = "form-status form-status--" + kind;
         status.innerHTML = html;
       }
 
+      var emailFallback = ADMIN_EMAIL_CONFIGURED
+        ? ' You can also email us at <a href="mailto:' + ADMIN_EMAIL + '">' + ADMIN_EMAIL + "</a>."
+        : " Please try again in a few minutes.";
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+
+        var ids = Object.keys(RULES);
+        var firstBad = null;
+        ids.forEach(function (id) {
+          if (!validate(id, true) && !firstBad) firstBad = id;
+        });
+        if (firstBad) {
+          show("error", "<p>Please check the highlighted fields above.</p>");
+          document.getElementById(firstBad).focus();
+          return;
+        }
+
         button.disabled = true;
         button.textContent = "Sending…";
-        show("pending", "");
+        show("", "");
 
-        fetch("/__forms.html", {
+        // Netlify accepts form posts at any path on the site; posting to the
+        // form's own page keeps the request same origin.
+        fetch(window.location.pathname, {
           method: "POST",
           headers: { "Content-Type": "application/x-www-form-urlencoded" },
           body: new URLSearchParams(new FormData(form)).toString(),
@@ -90,14 +263,21 @@ const EMAIL = "contact@popsupport.org";
           .then(function (res) {
             if (!res.ok) throw new Error(String(res.status));
             form.reset();
-            show("ok", "<p>Thank you. Your message has been sent to the group admins.</p>");
+            if (counter) counter.textContent = "0 of 4000 characters";
+            ids.forEach(function (id) {
+              document.getElementById(id).removeAttribute("aria-invalid");
+              document.getElementById("err-" + id.replace("contact-", "")).textContent = "";
+            });
+            show(
+              "ok",
+              "<p><strong>Thank you. Your message has been sent to the group admins.</strong></p>" +
+                "<p>We read everything, and we reply as soon as we can. Please remember we cannot give medical advice.</p>",
+            );
+            status.focus();
           })
           .catch(function () {
-            show(
-              "error",
-              '<p>Sorry, your message could not be sent. Please try again, or email us at <a href="mailto:' +
-                EMAIL + '">' + EMAIL + "</a>.</p>"
-            );
+            show("error", "<p>Sorry, your message could not be sent." + emailFallback + "</p>");
+            status.focus();
           })
           .finally(function () {
             button.disabled = false;

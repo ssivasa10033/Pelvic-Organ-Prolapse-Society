@@ -1,66 +1,81 @@
 ---
 import Base from "../../layouts/Base.astro";
+import { url } from "../../lib/url";
+import { SITE, LAST_REVIEWED } from "../../config";
+import { absolute } from "../../lib/url";
+import Reviewed from "../../components/Reviewed.astro";
+const schema = [
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${absolute("/treatment/", SITE.url)}#page`,
+    name: "Treatment and management",
+    url: absolute("/treatment/", SITE.url),
+    lastReviewed: LAST_REVIEWED,
+    reviewedBy: { "@id": `${SITE.url}/#organization` },
+    about: { "@type": "MedicalCondition", name: "Pelvic organ prolapse" },
+  },
+];
 ---
+
 <Base
   title="Treatment and management"
   description="Every path for managing pelvic organ prolapse: non-surgical options, surgery, recovery, and recurrence, explained honestly."
-  current="/treatment/"
+  schema={schema}
 >
   <div class="narrow">
     <span class="label">Treatment</span>
     <h1>There is no single right answer</h1>
+    <Reviewed />
     <p>
-      There is no one correct treatment for prolapse. There is the right
-      treatment <em>for you</em>, at this point in your life, given your
-      symptoms, your health, your plans, and what you actually want. Some women
-      manage prolapse for decades without ever having surgery. Others choose
-      surgery and are very glad they did. Both of those are good outcomes.
+      There is no one correct treatment for prolapse. There is the right treatment <em>for you</em>,
+      at this point in your life, given your symptoms, your health, your plans, and what you
+      actually want. Some women manage prolapse for decades without ever having surgery. Others
+      choose surgery and are very glad they did. Both of those are good outcomes.
     </p>
     <p>
-      These four pages lay out the options honestly, including the parts that
-      usually get glossed over.
+      These four pages lay out the options honestly, including the parts that usually get glossed
+      over.
     </p>
   </div>
 
   <section class="band">
     <ul class="doors doors--2 wrap">
       <li>
-        <a class="door" href="/treatment/non-surgical/">
+        <a class="door" href={url("/treatment/non-surgical/")}>
           <h2>Non-surgical options</h2>
           <p>
-            Pelvic floor physiotherapy, pessaries, hormones, and everyday
-            habits. Genuinely effective, low risk, and never a consolation
-            prize.
+            Pelvic floor physiotherapy, pessaries, hormones, and everyday habits. Genuinely
+            effective, low risk, and never a consolation prize.
           </p>
           <span class="go">Read more</span>
         </a>
       </li>
       <li>
-        <a class="door" href="/treatment/surgery/">
+        <a class="door" href={url("/treatment/surgery/")}>
           <h2>Understanding surgery</h2>
           <p>
-            The two families of prolapse surgery, reconstructive and
-            obliterative, and what colpocleisis really involves.
+            The two families of prolapse surgery, reconstructive and obliterative, and what
+            colpocleisis really involves.
           </p>
           <span class="go">Read more</span>
         </a>
       </li>
       <li>
-        <a class="door" href="/treatment/recovery/">
+        <a class="door" href={url("/treatment/recovery/")}>
           <h2>Recovery after surgery</h2>
           <p>
-            Realistic expectations for the first weeks, the warning signs, and
-            why activity restrictions vary so much between surgeons.
+            Realistic expectations for the first weeks, the warning signs, and why activity
+            restrictions vary so much between surgeons.
           </p>
           <span class="go">Read more</span>
         </a>
       </li>
       <li>
-        <a class="door" href="/treatment/recurrence/">
+        <a class="door" href={url("/treatment/recurrence/")}>
           <h2>Will it come back?</h2>
           <p>
-            Recurrence explained honestly. The real numbers, what they actually
-            mean, and what you can do to protect a repair.
+            Recurrence explained honestly. The real numbers, what they actually mean, and what you
+            can do to protect a repair.
           </p>
           <span class="go">Read more</span>
         </a>

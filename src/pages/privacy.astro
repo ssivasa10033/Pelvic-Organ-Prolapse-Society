@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import { ADMIN_EMAIL, ADMIN_EMAIL_CONFIGURED } from "../config";
+import { url } from "../lib/url";
+---
+
+<Base
+  title="Privacy"
+  description="What this website does and does not collect. No tracking, no analytics on your answers, no mailing list."
+  showCloser={false}
+>
+  <div class="narrow">
+    <span class="label">Privacy</span>
+    <h1>What this site does with your information</h1>
+    <p>
+      Short version: almost nothing. This is a volunteer run information site, not a business, and
+      it is built so that reading it leaves no trace with us.
+    </p>
+
+    <h2>The self check tool</h2>
+    <p>
+      The symptom self check runs entirely inside your browser. Your answers are never sent
+      anywhere, never saved, and never seen by us or by anyone else. Close the tab and they are
+      gone. We deliberately do not count, score, or log which boxes get ticked.
+    </p>
+
+    <h2>The contact form</h2>
+    <p>
+      If you send us a message, we receive the name, email address, topic, and message you type. We
+      use them only to reply to you. We do not add you to a mailing list, and we do not pass your
+      details to anyone else.
+    </p>
+    <p>
+      Form submissions are processed by Netlify, who host this site. They hold the message so we can
+      read it.
+    </p>
+
+    <h2>Your reading preferences</h2>
+    <p>
+      The text size and dark mode controls save your choice in your own browser, using local
+      storage. That information stays on your device and is never sent to us. Clearing your browser
+      data clears it.
+    </p>
+
+    <h2>Analytics and tracking</h2>
+    <p>
+      There are no analytics scripts, no advertising trackers, no third party cookies, and no social
+      media pixels on this site. The fonts are served from this site rather than from a font
+      provider, so loading a page does not tell anyone else that you visited.
+    </p>
+
+    <h2>Links out</h2>
+    <p>
+      We link to other organizations, including our Facebook group. Once you follow a link, that
+      site's own privacy policy applies, not ours. Facebook in particular collects a great deal
+      about its users. If that matters to you, the information on this site stands on its own and
+      you never have to join the group to use it.
+    </p>
+
+    <h2>Questions, or want your message deleted?</h2>
+    <p>
+      {ADMIN_EMAIL_CONFIGURED ? "Email us at " : "Use our "}
+      {ADMIN_EMAIL_CONFIGURED ? (
+        <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>
+      ) : (
+        <a href={url("/contact/")}>contact form</a>
+      )}
+      {ADMIN_EMAIL_CONFIGURED ? " and we will remove it." : " and we will remove it."}
+    </p>
+  </div>
+</Base>

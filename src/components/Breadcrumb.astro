@@ -1,0 +1,24 @@
+---
+/** Breadcrumb trail. Emits the visible list; the matching BreadcrumbList
+ *  JSON-LD is passed separately to Seo via the page's `schema` prop. */
+import { url } from "../lib/url";
+
+interface Props {
+  trail: { href?: string; label: string }[];
+}
+const { trail } = Astro.props;
+---
+
+<nav class="crumb" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((item, i) => (
+      <li>
+        {item.href && i < trail.length - 1 ? (
+          <a href={url(item.href)}>{item.label}</a>
+        ) : (
+          <span aria-current="page">{item.label}</span>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>

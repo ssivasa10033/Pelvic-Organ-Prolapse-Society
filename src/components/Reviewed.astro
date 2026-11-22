@@ -1,0 +1,21 @@
+---
+/** "Last reviewed" stamp for medical content. Readers judging whether to
+ *  trust health information need to know how current it is. */
+import { LAST_REVIEWED } from "../config";
+
+const date = new Date(`${LAST_REVIEWED}T00:00:00Z`);
+const human = date.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<p class="reviewed">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"></circle>
+    <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+  </svg>
+  Reviewed by our admin team on <time datetime={LAST_REVIEWED}>{human}</time>
+</p>

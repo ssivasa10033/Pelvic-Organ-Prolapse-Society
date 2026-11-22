@@ -1,0 +1,43 @@
+---
+import Base from "../layouts/Base.astro";
+import { GROUP_URL } from "../config";
+import { url } from "../lib/url";
+
+/** Where Netlify sends a reader whose browser posted the contact form
+ *  normally, without scripting. Readers who do have scripting never land
+ *  here, because the confirmation is shown inline instead. */
+---
+
+<Base
+  title="Message sent"
+  description="Your message has been sent to the admins of the Pelvic Organ Prolapse Support Society."
+  noindex
+  showCloser={false}
+>
+  <div class="narrow">
+    <span class="label">Contact</span>
+    <h1>Thank you. Your message has been sent.</h1>
+    <p>It has gone to the group admins. We read everything, and we reply as soon as we can.</p>
+    <p>
+      Please remember that we cannot give medical advice. For anything to do with your health,
+      contact your healthcare provider.
+    </p>
+
+    <div class="panel">
+      <h2>While you are here</h2>
+      <p>
+        If you have not joined yet, our free and private Facebook community is where most questions
+        get answered fastest, by women who have lived it.
+      </p>
+      <p class="actions actions--left">
+        <a class="btn" href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+          Join the community
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+        <a class="btn btn--quiet" href={url("/")}>
+          Back to the home page
+        </a>
+      </p>
+    </div>
+  </div>
+</Base>

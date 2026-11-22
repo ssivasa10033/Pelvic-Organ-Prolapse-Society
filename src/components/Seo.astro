@@ -1,0 +1,71 @@
+---
+/**
+ * Everything that goes in <head>: meta, canonical, Open Graph, and the
+ * JSON-LD graph. Centralised so no page can forget a canonical tag or
+ * ship a stale social card.
+ */
+import { SITE } from "../config";
+import { absolute } from "../lib/url";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Extra JSON-LD objects merged into the @graph for this page, for
+   *  example an FAQPage or a BreadcrumbList. */
+  schema?: Record<string, unknown>[];
+  /** Set on pages that should stay out of search results. */
+  noindex?: boolean;
+}
+
+const { title, description, schema = [], noindex = false } = Astro.props;
+
+const canonical = absolute(Astro.url.pathname, SITE.url);
+const ogImage = absolute("/og.png", SITE.url);
+const fullTitle = `${title} · ${SITE.name}`;
+
+const graph = [
+  {
+    "@type": "Organization",
+    "@id": `${SITE.url}/#organization`,
+    name: SITE.name,
+    alternateName: SITE.shortName,
+    url: SITE.url,
+    description: SITE.description,
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${SITE.url}/#website`,
+    url: SITE.url,
+    name: SITE.name,
+    publisher: { "@id": `${SITE.url}/#organization` },
+    inLanguage: SITE.locale,
+  },
+  ...schema,
+];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${SITE.name}: ${SITE.tagline}`} />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<script
+  type="application/ld+json"
+  set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}
+/>

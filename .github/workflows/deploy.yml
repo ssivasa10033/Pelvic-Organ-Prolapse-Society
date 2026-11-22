@@ -1,8 +1,9 @@
-name: Deploy to GitHub Pages
+name: CI and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -11,20 +12,65 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
+  # Runs on every push and every pull request, so a broken link or a
+  # formatting drift is caught before it reaches main rather than after.
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm run build
+      - name: Type and content checks
+        run: npm run check
+      - name: Formatting
+        run: npm run format:check
+      - name: Build
+        run: npm run build
+      - name: Internal link check
+        run: npm run check:links
+
+      # Verifies the site also works at the GitHub Pages project subpath.
+      # A root-absolute link regression passes a normal build but breaks
+      # production, which is exactly what happened before.
+      - name: Link check at the Pages subpath
+        env:
+          SITE_URL: https://ssivasa10033.github.io
+          SITE_BASE: /Pelvic-Organ-Prolapse-Society-Website/
+        run: npm run build && npm run check:links
+
+      - name: Install browser for end to end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: End to end and accessibility tests
+        run: npm run build && node --test tests/*.test.mjs
+
+  build:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Build for GitHub Pages
+        # This is a *project* page, so it is served from a subpath rather
+        # than the domain root. Both variables must be set together or every
+        # internal link and the stylesheet 404, which is exactly the bug
+        # this configuration exists to prevent.
+        env:
+          SITE_URL: https://ssivasa10033.github.io
+          SITE_BASE: /Pelvic-Organ-Prolapse-Society-Website/
+        run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

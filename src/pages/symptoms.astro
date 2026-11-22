@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import Reviewed from "../components/Reviewed.astro";
+import { url, absolute } from "../lib/url";
+import { SITE, LAST_REVIEWED } from "../config";
+
 const checks = [
   "I feel heaviness, pressure, or a dragging feeling in my pelvis",
   "I feel or see a bulge in or at the opening of my vagina",
@@ -9,38 +13,58 @@ const checks = [
   "Sex has become uncomfortable, or sensation has changed",
   "These feelings have lasted more than a few weeks",
 ];
+
+const schema = [
+  {
+    "@type": "MedicalWebPage",
+    "@id": `${absolute("/symptoms/", SITE.url)}#page`,
+    name: "Symptoms of pelvic organ prolapse",
+    url: absolute("/symptoms/", SITE.url),
+    lastReviewed: LAST_REVIEWED,
+    reviewedBy: { "@id": `${SITE.url}/#organization` },
+    about: { "@type": "MedicalCondition", name: "Pelvic organ prolapse" },
+  },
+];
 ---
+
 <Base
   title="Symptoms and self check"
   description="What pelvic organ prolapse commonly feels like, plus a private two minute self check. Your answers are never stored or shared."
-  current="/symptoms/"
+  schema={schema}
 >
   <div class="narrow">
     <span class="label">Symptoms</span>
     <h1>What prolapse actually feels like</h1>
+    <Reviewed />
     <p>
-      Many women carry these symptoms for years before mentioning them to
-      anyone. Some are embarrassed. Some assume it is just part of getting
-      older. Some genuinely have no words for what they are feeling. You deserve
-      better than years of wondering, so here is what prolapse commonly feels
-      like.
+      Many women carry these symptoms for years before mentioning them to anyone. Some are
+      embarrassed. Some assume it is just part of getting older. Some genuinely have no words for
+      what they are feeling. You deserve better than years of wondering, so here is what prolapse
+      commonly feels like.
     </p>
 
-    <h2>Common experiences</h2>
+    <h2 id="common">Common experiences</h2>
     <ul class="spaced">
       <li>Heaviness, pressure, or a dragging feeling in the pelvis or vagina</li>
-      <li>A sense of a bulge or lump in the vagina. Some women can see or feel tissue at the opening</li>
-      <li>The feeling that something is falling out, especially by the end of the day or after long standing</li>
+      <li>
+        A sense of a bulge or lump in the vagina. Some women can see or feel tissue at the opening
+      </li>
+      <li>
+        The feeling that something is falling out, especially by the end of the day or after long
+        standing
+      </li>
       <li>Leaking urine when you cough, sneeze, laugh, or exercise</li>
-      <li>Trouble fully emptying the bladder or bowels, or needing to press on the vagina to pass a bowel movement</li>
+      <li>
+        Trouble fully emptying the bladder or bowels, or needing to press on the vagina to pass a
+        bowel movement
+      </li>
       <li>Discomfort or reduced sensation during sex</li>
       <li>A low back ache that eases when you lie down</li>
     </ul>
     <p>
-      Symptoms are usually mildest in the morning and build through the day.
-      Having one or two of these does not mean you have prolapse, since several
-      other conditions cause similar feelings. All of them are still worth
-      mentioning to a healthcare provider.
+      Symptoms are usually mildest in the morning and build through the day. Having one or two of
+      these does not mean you have prolapse, since several other conditions cause similar feelings.
+      All of them are still worth mentioning to a healthcare provider.
     </p>
   </div>
 
@@ -50,88 +74,236 @@ const checks = [
         <span class="label">Two minutes, completely private</span>
         <h2 id="selfcheck-h">Is it worth talking to someone?</h2>
         <p>
-          This is not a diagnosis and it cannot tell you whether you have
-          prolapse. It just helps you notice patterns in what you have been
-          feeling, so you can decide whether to raise it with a doctor or a
-          pelvic health physiotherapist.
+          This is not a diagnosis and it cannot tell you whether you have prolapse. It just helps
+          you notice patterns in what you have been feeling, so you can decide whether to raise it
+          with a doctor or a pelvic health physiotherapist.
         </p>
       </div>
 
       <p class="privacy-note">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="5" y="10" width="14" height="10" stroke="currentColor" stroke-width="2"></rect>
+          <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"></path>
+        </svg>
         Your answers stay on your device. They are never saved, stored, or shared with anyone.
       </p>
 
       <form id="selfcheck" aria-labelledby="selfcheck-h">
         <fieldset style="border:none;padding:0;margin:1rem 0 0;">
-          <legend style="position:absolute;left:-9999px;">Check all that apply to you</legend>
+          <legend class="visually-hidden">Check all that apply to you</legend>
           {checks.map((c, i) => (
             <label class="check-item">
-              <input type="checkbox" name={"c" + i} />
+              <input type="checkbox" name={`c${i}`} value={c} />
               <span>{c}</span>
             </label>
           ))}
         </fieldset>
+        <p class="check-count" id="check-count" aria-live="polite">
+          Nothing checked yet
+        </p>
         <p class="actions" style="margin-top:1.4rem;">
-          <button type="submit" class="btn">See what this might mean</button>
+          <button type="submit" class="btn">
+            See what this might mean
+          </button>
+          <button type="reset" class="btn btn--quiet">
+            Start over
+          </button>
         </p>
       </form>
 
-      <div id="result-many" class="check-result callout" hidden aria-live="polite">
+      <div id="result-many" class="check-result callout" hidden tabindex="-1">
         <p>
-          <strong>Several of the things you noticed are commonly associated with
-          pelvic floor conditions, including prolapse.</strong>
+          <strong>
+            Several of the things you noticed are commonly associated with pelvic floor conditions,
+            including prolapse.
+          </strong>
         </p>
         <p>
-          That does not mean you have prolapse. It does mean this is worth a
-          conversation. A doctor or pelvic health physiotherapist can assess you
-          properly, and there are effective options at every stage.
+          That does not mean you have prolapse. It does mean this is worth a conversation. A doctor
+          or pelvic health physiotherapist can assess you properly, and there are effective options
+          at every stage.
         </p>
         <p>
-          It may also help to talk with women who have been where you
-          are. <a href="/community/">Our community</a> is free and private.
+          It may also help to talk with women who have been where you are.{" "}
+          <a href={url("/community/")}>Our community</a> is free and private.
         </p>
       </div>
-      <div id="result-few" class="check-result callout" hidden aria-live="polite">
+
+      <div id="result-few" class="check-result callout" hidden tabindex="-1">
         <p>
-          <strong>Nothing here points strongly toward prolapse.</strong> A quick
-          check like this cannot rule anything out, though, and you know your
-          body better than any list does.
+          <strong>Nothing here points strongly toward prolapse.</strong> A quick check like this
+          cannot rule anything out, though, and you know your body better than any list does.
         </p>
         <p>
-          If something feels off, or it is bothering you, it is always worth
-          raising with your doctor. No symptom is too small or too embarrassing
-          to mention.
+          If something feels off, or it is bothering you, it is always worth raising with your
+          doctor. No symptom is too small or too embarrassing to mention.
         </p>
+      </div>
+
+      <!-- The hardest part of the appointment is often saying it out loud.
+           This turns the ticked boxes into a short list the reader can take
+           with them, built in the browser from what they already entered. -->
+      <div id="check-summary" class="check-summary" hidden>
+        <h3>Take this with you</h3>
+        <p>
+          Here is what you checked, written as something you could read out or hand over at your
+          appointment.
+        </p>
+        <ul id="summary-list"></ul>
+        <p class="actions actions--left">
+          <button type="button" class="btn btn--quiet" id="copy-summary">
+            Copy to clipboard
+          </button>
+          <button type="button" class="btn btn--quiet" id="print-summary">
+            Print this page
+          </button>
+        </p>
+        <p class="check-count" id="copy-status" role="status" aria-live="polite"></p>
       </div>
     </div>
   </section>
 
   <div class="narrow">
-    <h2>See a doctor promptly if</h2>
-    <ul class="spaced">
-      <li>You suddenly cannot urinate or empty your bowels</li>
-      <li>You have heavy vaginal bleeding</li>
-      <li>Prolapsed tissue is outside the body and has become painful or ulcerated, or will not go back in</li>
-      <li>You have a fever or worsening pain after a pelvic procedure or surgery</li>
-    </ul>
+    <div class="urgent">
+      <h2>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M12 3 2 20h20L12 3Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          ></path>
+          <path d="M12 9v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="12" cy="17.5" r="1.2" fill="currentColor"></circle>
+        </svg>
+        See a doctor promptly if
+      </h2>
+      <ul class="spaced">
+        <li>You suddenly cannot urinate or empty your bowels</li>
+        <li>You have heavy vaginal bleeding</li>
+        <li>
+          Prolapsed tissue is outside the body and has become painful or ulcerated, or will not go
+          back in
+        </li>
+        <li>You have a fever or worsening pain after a pelvic procedure or surgery</li>
+      </ul>
+    </div>
   </div>
 
   <script is:inline>
     (function () {
       var form = document.getElementById("selfcheck");
       if (!form) return;
+
+      var boxes = Array.prototype.slice.call(form.querySelectorAll('input[type="checkbox"]'));
+      var count = document.getElementById("check-count");
+      var many = document.getElementById("result-many");
+      var few = document.getElementById("result-few");
+      var summary = document.getElementById("check-summary");
+      var list = document.getElementById("summary-list");
+      var copyBtn = document.getElementById("copy-summary");
+      var printBtn = document.getElementById("print-summary");
+      var copyStatus = document.getElementById("copy-status");
+
+      // Threshold for the "worth a conversation" result. Deliberately not a
+      // score and never shown to the reader as one.
+      var THRESHOLD = 3;
+
+      function checked() {
+        return boxes.filter(function (b) {
+          return b.checked;
+        });
+      }
+
+      function updateCount() {
+        var n = checked().length;
+        count.textContent =
+          n === 0 ? "Nothing checked yet" : n === 1 ? "1 item checked" : n + " items checked";
+      }
+
+      boxes.forEach(function (b) {
+        b.addEventListener("change", updateCount);
+      });
+
+      form.addEventListener("reset", function () {
+        // Reset fires before values clear, so defer to the next frame.
+        setTimeout(function () {
+          updateCount();
+          many.hidden = true;
+          few.hidden = true;
+          summary.hidden = true;
+          copyStatus.textContent = "";
+        }, 0);
+      });
+
+      function summaryText() {
+        var items = checked().map(function (b) {
+          return b.value;
+        });
+        return (
+          "Things I have been experiencing:\n\n" +
+          items
+            .map(function (t) {
+              // Rewrite the first person checkbox wording into a flat line.
+              return "- " + t.replace(/^I /, "I ");
+            })
+            .join("\n") +
+          "\n\nI would like to talk about whether this could be pelvic organ prolapse."
+        );
+      }
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        var checked = form.querySelectorAll("input:checked").length;
-        var many = document.getElementById("result-many");
-        var few = document.getElementById("result-few");
-        var show = checked >= 3 ? many : few;
-        var hide = checked >= 3 ? few : many;
+        var items = checked();
+        var show = items.length >= THRESHOLD ? many : few;
+        var hide = items.length >= THRESHOLD ? few : many;
+
         hide.hidden = true;
         show.hidden = false;
+
+        if (items.length > 0) {
+          list.innerHTML = "";
+          items.forEach(function (b) {
+            var li = document.createElement("li");
+            li.textContent = b.value;
+            list.appendChild(li);
+          });
+          summary.hidden = false;
+        } else {
+          summary.hidden = true;
+        }
+
+        // Move focus to the result so it is announced, rather than relying on
+        // a live region the reader may have scrolled past.
+        show.focus();
         show.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var text = summaryText();
+          var done = function () {
+            copyStatus.textContent = "Copied. Paste it anywhere you like.";
+          };
+          var failed = function () {
+            copyStatus.textContent =
+              "Could not copy automatically. You can select the list above and copy it.";
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done, failed);
+          } else {
+            failed();
+          }
+        });
+      }
+
+      if (printBtn) {
+        printBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      updateCount();
     })();
   </script>
 </Base>

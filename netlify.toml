@@ -1,0 +1,50 @@
+# Netlify deployment.
+#
+# Forms: Netlify discovers forms by parsing deployed HTML at build time.
+# src/pages/contact.astro is prerendered, so the form markup is present in
+# dist/contact/index.html and is detected without any extra stub file.
+#
+# After the first deploy, turn on form notifications in the Netlify UI:
+#   Site configuration > Forms > Form notifications > Add notification
+#   > Email notification, pointing at the address in src/config.ts.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
+  # Served from the domain root on Netlify, unlike the GitHub Pages
+  # project path. Both are driven by these two variables alone.
+  SITE_BASE = "/"
+
+# Deploy previews and branch builds get their own origin, so canonical
+# URLs and the sitemap should point at themselves rather than production.
+[context.deploy-preview.environment]
+  SITE_URL = "$DEPLOY_PRIME_URL"
+
+[context.branch-deploy.environment]
+  SITE_URL = "$DEPLOY_PRIME_URL"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), interest-cohort=()"
+    # No third party scripts, styles, fonts, or analytics are used, so the
+    # policy can stay strict. 'unsafe-inline' covers the small inline
+    # scripts that apply saved preferences before first paint.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+
+# Fingerprinted assets are safe to cache forever.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
