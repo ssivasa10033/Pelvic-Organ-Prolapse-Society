@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import { url } from "../lib/url";
+import { GROUP_URL, GROUP_MEMBERS } from "../config";
 
 const tools = [
   {
@@ -75,8 +76,9 @@ const learn = [
         </h1>
         <p class="lede">
           Up to half of women who have given birth have some degree of pelvic organ prolapse. Most
-          were never told it could happen. Here you will find clear information, practical tools,
-          and a community of women who understand.
+          were never told it could happen. This site gives you clear information and practical
+          tools, and it is the front door to our private Facebook community of more than
+          {GROUP_MEMBERS} women who understand.
         </p>
         <div class="actions">
           <a class="btn" href={url("/symptoms/#selfcheck")}>
@@ -94,7 +96,7 @@ const learn = [
             <Icon name="book" size={18} /> Plain language
           </li>
           <li>
-            <Icon name="heart" size={18} /> Backed by a real community
+            <Icon name="heart" size={18} /> {GROUP_MEMBERS}+ members
           </li>
         </ul>
       </div>
@@ -281,6 +283,44 @@ const learn = [
           <li>
             <strong>A urogynecologist.</strong> A gynecologist with specialist training in pelvic
             floor conditions and surgery.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="join-heading">
+    <div class="split">
+      <div>
+        <span class="label">Our community</span>
+        <h2 id="join-heading">Join more than {GROUP_MEMBERS} women who get it</h2>
+        <p>
+          This website is where you learn. Our private Facebook group is where you are heard. It is
+          where members ask the questions they cannot ask anywhere else, share what actually helped,
+          and support each other through diagnosis, treatment, and recovery.
+        </p>
+        <div class="actions actions--left">
+          <a class="btn btn--plum" href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+            Join the Facebook group
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <a class="btn btn--quiet" href={url("/community/")}>
+            What to expect
+          </a>
+        </div>
+      </div>
+      <div class="feature-card">
+        <p class="stat-big">{GROUP_MEMBERS}+</p>
+        <p>members and counting</p>
+        <ul class="spaced">
+          <li>
+            <strong>Free and private.</strong> Posts are only visible to members.
+          </li>
+          <li>
+            <strong>Kind by rule.</strong> Kindness first, and no judgment or shame.
+          </li>
+          <li>
+            <strong>Every stage.</strong> From just diagnosed to years after surgery.
           </li>
         </ul>
       </div>

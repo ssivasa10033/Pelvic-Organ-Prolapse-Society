@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { url } from "../lib/url";
-import { GROUP_URL } from "../config";
+import { GROUP_URL, GROUP_MEMBERS } from "../config";
 import { SITE } from "../config";
 import { absolute } from "../lib/url";
 
@@ -28,6 +28,14 @@ const schema = [
   </div>
 
   <div class="narrow">
+    <div class="callout">
+      <p>
+        <strong>What this site is for.</strong> It does two jobs. It is an information resource,
+        explaining prolapse in plain language with practical tools. And it is the way in to our
+        private Facebook group, a community of more than {GROUP_MEMBERS} women supporting each
+        other.
+      </p>
+    </div>
     <p>
       This website is a project of the Pelvic Organ Prolapse Support Society, an online community
       working to break the silence around pelvic organ prolapse. No woman should have to discover

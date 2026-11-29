@@ -34,6 +34,10 @@ export const SITE = {
 
 export const GROUP_URL = "https://www.facebook.com/share/g/14jtya1TGU2/";
 
+/** Size of the Facebook group, shown wherever the site invites people to
+ *  join. Update it as the group grows. */
+export const GROUP_MEMBERS = "3,000";
+
 /** Date the medical content was last reviewed by the admin team. Shown on
  *  content pages so readers can judge how current the information is. */
 export const LAST_REVIEWED = "2026-11-22";

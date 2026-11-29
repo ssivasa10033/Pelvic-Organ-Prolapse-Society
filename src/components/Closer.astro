@@ -1,6 +1,6 @@
 ---
 /** The two closing calls to action that end every page. */
-import { GROUP_URL } from "../config";
+import { GROUP_URL, GROUP_MEMBERS } from "../config";
 import { url } from "../lib/url";
 ---
 
@@ -22,8 +22,8 @@ import { url } from "../lib/url";
       <span class="label">And when you are ready</span>
       <h2>You do not have to figure this out alone</h2>
       <p>
-        Our free, private Facebook community is full of women who understand, because they have
-        lived it. Questions welcome. Judgment never.
+        Our free, private Facebook community has more than {GROUP_MEMBERS} members who understand,
+        because they have lived it. Questions welcome. Judgment never.
       </p>
       <a class="btn" href={GROUP_URL} rel="noopener noreferrer" target="_blank">
         Join the community
