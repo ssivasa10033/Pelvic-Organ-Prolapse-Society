@@ -3,7 +3,7 @@
 An accessibility first information site for women with pelvic organ
 prolapse, and the front door to the society's private Facebook group of more
 than 3,000 members. Built with [Astro](https://astro.build) and deployed as
-static files to GitHub Pages (and Netlify, once connected).
+static files to GitHub Pages 
 
 Live: https://ssivasa10033.github.io/Pelvic-Organ-Prolapse-Society/
 
