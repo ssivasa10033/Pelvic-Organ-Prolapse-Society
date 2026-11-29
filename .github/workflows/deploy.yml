@@ -42,7 +42,7 @@ jobs:
       - name: Link check at the Pages subpath
         env:
           SITE_URL: https://ssivasa10033.github.io
-          SITE_BASE: /Pelvic-Organ-Prolapse-Society-Website/
+          SITE_BASE: /${{ github.event.repository.name }}/
         run: npm run build && npm run check:links
 
       - name: Install browser for end to end tests
@@ -69,7 +69,7 @@ jobs:
         # this configuration exists to prevent.
         env:
           SITE_URL: https://ssivasa10033.github.io
-          SITE_BASE: /Pelvic-Organ-Prolapse-Society-Website/
+          SITE_BASE: /${{ github.event.repository.name }}/
         run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -5,7 +5,7 @@ prolapse, and the front door to the society's private Facebook group of more
 than 3,000 members. Built with [Astro](https://astro.build) and deployed as
 static files to GitHub Pages (and Netlify, once connected).
 
-Live: https://ssivasa10033.github.io/Pelvic-Organ-Prolapse-Society-Website/
+Live: https://ssivasa10033.github.io/Pelvic-Organ-Prolapse-Society-/
 
 ## Getting started
 
@@ -31,7 +31,7 @@ group, content review date) is also in `src/config.ts`.
 
 - **Netlify:** every push to `main` deploys, using `netlify.toml`.
 - **GitHub Pages:** `.github/workflows/deploy.yml` publishes from `main` at
-  `/Pelvic-Organ-Prolapse-Society-Website/`. Run `npm run verify:pages` to
+  `/Pelvic-Organ-Prolapse-Society-/`. Run `npm run verify:pages` to
   check that build locally.
 
 Internal links must use `url()` from [`src/lib/url.ts`](src/lib/url.ts) so
