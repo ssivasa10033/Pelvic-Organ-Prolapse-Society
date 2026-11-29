@@ -5,7 +5,7 @@ prolapse, and the front door to the society's private Facebook group of more
 than 3,000 members. Built with [Astro](https://astro.build) and deployed as
 static files to GitHub Pages (and Netlify, once connected).
 
-Live: https://ssivasa10033.github.io/Pelvic-Organ-Prolapse-Society-/
+Live: https://ssivasa10033.github.io/Pelvic-Organ-Prolapse-Society/
 
 ## Getting started
 
