@@ -1,0 +1,131 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/understanding/", label: "Understanding" },
+  { label: "Stages" },
+];
+
+const stages = [
+  {
+    stage: "Stage 0",
+    where: "No prolapse",
+    feel: "Everything is well supported.",
+  },
+  {
+    stage: "Stage 1",
+    where: "The lowest point is still well inside the vagina, more than 1 cm above the opening.",
+    feel: "Most women feel nothing at all. Often found by chance at a routine exam.",
+  },
+  {
+    stage: "Stage 2",
+    where: "The lowest point is within 1 cm of the vaginal opening, just above or just below it.",
+    feel: "This is where many women start to notice heaviness, pressure, or a bulge, especially late in the day.",
+  },
+  {
+    stage: "Stage 3",
+    where: "The tissue comes more than 1 cm past the vaginal opening, but not all the way out.",
+    feel: "A bulge is usually easy to feel or see, and it may rub on underwear.",
+  },
+  {
+    stage: "Stage 4",
+    where: "The vagina or uterus has come fully outside the body.",
+    feel: "Usually very noticeable. Worth seeing a specialist soon, though it is rarely an emergency.",
+  },
+];
+---
+
+<Base
+  title="Prolapse stages explained"
+  description="What stage 1 to stage 4 pelvic organ prolapse means, how doctors measure it, and why the number is not the whole story."
+  schema={pageSchema("/understanding/stages/", "Prolapse stages explained", trail, {
+    medical: true,
+  })}
+>
+  <PageHead
+    trail={trail}
+    label="Understanding"
+    title="What the stages actually mean"
+    lede="Hearing a number attached to your body can be frightening. Here is what it measures, and just as importantly, what it does not."
+  />
+
+  <div class="narrow">
+    <h2>How doctors measure prolapse</h2>
+    <p>
+      During an internal exam, your doctor or physiotherapist looks at how far the vaginal walls,
+      uterus, or top of the vagina move downward, usually while you bear down or cough. Many use a
+      system called <strong>POP-Q</strong>, short for Pelvic Organ Prolapse Quantification. It
+      measures in centimetres, relative to the hymen, which is the ring of tissue just inside the
+      vaginal opening.
+    </p>
+    <p>
+      Some clinicians use simpler words instead, like mild, moderate, and severe, or grades 1 to 3.
+      They are all describing the same idea.
+    </p>
+
+    <h2>The five stages</h2>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">POP-Q stages of pelvic organ prolapse</caption>
+        <thead>
+          <tr>
+            <th scope="col">Stage</th>
+            <th scope="col">Where the tissue sits</th>
+            <th scope="col">What it often feels like</th>
+          </tr>
+        </thead>
+        <tbody>
+          {stages.map((s) => (
+            <tr>
+              <th scope="row">{s.stage}</th>
+              <td>{s.where}</td>
+              <td>{s.feel}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h2>The number is not the whole story</h2>
+      <p>
+        Stage describes anatomy, not how you feel. Plenty of women with stage 2 prolapse have no
+        symptoms, and some with stage 1 are very uncomfortable. Treatment decisions are based on
+        your symptoms, how much they bother you, and what you want, not on the stage alone.
+      </p>
+      <p>
+        Prolapse can also measure differently on different days, and lower at the end of a long day
+        on your feet than first thing in the morning.
+      </p>
+    </div>
+
+    <h2>Does it always get worse?</h2>
+    <p>
+      No. Studies that follow women over time show that mild prolapse often stays the same for
+      years, and sometimes improves, particularly after a pregnancy or with pelvic floor training.
+      Progression is more likely when the things that strain the pelvic floor continue, such as
+      chronic constipation, a long term cough, or regular heavy lifting.
+    </p>
+
+    <h2>Questions worth asking about your stage</h2>
+    <ul class="spaced">
+      <li>Which part has moved: the front wall, the back wall, the uterus, or the top?</li>
+      <li>Is this likely to be causing my symptoms, or could something else be going on?</li>
+      <li>What would you expect to happen if I do nothing for now?</li>
+      <li>Which treatments make sense at this stage, for me?</li>
+    </ul>
+
+    <div class="actions actions--left" style="margin-top:2rem;">
+      <a class="btn" href={url("/tools/appointment-questions/")}>
+        Build your question list
+      </a>
+      <a class="btn btn--quiet" href={url("/treatment/")}>
+        Explore treatment
+      </a>
+    </div>
+  </div>
+</Base>

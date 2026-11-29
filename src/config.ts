@@ -43,11 +43,19 @@ export const NAV = [
   { href: "/understanding/", label: "Understanding" },
   { href: "/symptoms/", label: "Symptoms" },
   { href: "/treatment/", label: "Treatment" },
-  { href: "/questions/", label: "Questions" },
+  { href: "/living-well/", label: "Living well" },
+  { href: "/tools/", label: "Tools" },
+  { href: "/find-care/", label: "Find care" },
   { href: "/community/", label: "Community" },
-  { href: "/resources/", label: "Resources" },
-  { href: "/about/", label: "About" },
   { href: "/contact/", label: "Contact" },
+] as const;
+
+/** Ordered reading path through the living well section. */
+export const LIVING_SEQUENCE = [
+  { href: "/living-well/pelvic-floor-exercises/", label: "Pelvic floor exercises" },
+  { href: "/living-well/everyday-habits/", label: "Everyday habits" },
+  { href: "/living-well/pregnancy-and-postpartum/", label: "Pregnancy and after birth" },
+  { href: "/living-well/menopause/", label: "Menopause" },
 ] as const;
 
 /** Ordered reading path through the treatment section, used to generate

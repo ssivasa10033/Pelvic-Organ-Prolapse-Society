@@ -1,0 +1,100 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { GROUP_URL } from "../../config";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/community/", label: "Community" },
+  { label: "Stories" },
+];
+
+const journeys = [
+  {
+    title: "Managing without surgery",
+    who: "A common path for mild to moderate prolapse, often found after children.",
+    steps: [
+      "Notices heaviness at the end of the day, a year or so after her second baby.",
+      "Mentions it to her doctor, who confirms a stage 2 cystocele.",
+      "Sees a pelvic health physiotherapist and does daily exercises for four months.",
+      "Symptoms ease noticeably. Uses the Knack when lifting and keeps up exercises a few times a week.",
+    ],
+  },
+  {
+    title: "Living well with a pessary",
+    who: "A common path for women who want support without an operation.",
+    steps: [
+      "Finds a bulge after menopause that makes walking uncomfortable.",
+      "Tries a ring pessary, then a different size after the first one slips.",
+      "Starts vaginal estrogen to make the pessary more comfortable.",
+      "Has it checked every few months and gets back to long walks.",
+    ],
+  },
+  {
+    title: "Choosing surgery",
+    who: "A common path when symptoms are significant and other options have not been enough.",
+    steps: [
+      "Has a stage 3 uterine prolapse that makes daily life difficult.",
+      "Tries physiotherapy first, then discusses surgical options with a urogynecologist.",
+      "Chooses a reconstructive repair, and plans help at home for the first weeks.",
+      "Recovers gradually over about six weeks, then keeps up pelvic floor training to protect the repair.",
+    ],
+  },
+];
+---
+
+<Base
+  title="Stories"
+  description="Common journeys through pelvic organ prolapse, from physiotherapy to pessaries to surgery, and how to share your own story."
+  schema={pageSchema("/community/stories/", "Stories", trail)}
+>
+  <PageHead
+    trail={trail}
+    label="Community"
+    title="Every journey looks a little different"
+    lede="There is no single story of prolapse. These are three of the most common paths, to show what the road can look like."
+  />
+
+  <div class="narrow">
+    <p class="callout">
+      <strong>Please note:</strong> the journeys below are composites, built from common patterns
+      rather than from any one person. Real stories from our members will appear here as they are
+      shared with permission.
+    </p>
+
+    {journeys.map((j) => (
+      <article class="journey">
+        <span class="label label--teal">A common journey</span>
+        <h2 style="margin-top:0;">{j.title}</h2>
+        <p style="color:var(--text-muted);">{j.who}</p>
+        <ol>
+          {j.steps.map((s) => (
+            <li>{s}</li>
+          ))}
+        </ol>
+      </article>
+    ))}
+
+    <div class="panel">
+      <h2>Share your story</h2>
+      <p>
+        Your experience could help the next woman feel less alone. Stories can be anonymous, and
+        nothing is published without your clear permission. Tell us as much or as little as you
+        like.
+      </p>
+      <div class="actions actions--left">
+        <a class="btn" href={url("/contact/")}>
+          Share your story
+        </a>
+        <a class="btn btn--quiet" href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+          Talk to members<span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+      <p style="margin-top:1rem;font-size:0.88rem;">
+        On the contact form, choose "Sharing my story" as the topic.
+      </p>
+    </div>
+  </div>
+</Base>

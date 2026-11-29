@@ -1,0 +1,24 @@
+---
+/** Tinted heading band at the top of an inner page: optional breadcrumb,
+ *  eyebrow label, title, and intro. Extra content (a review stamp, for
+ *  example) goes in the default slot. */
+import Breadcrumb from "./Breadcrumb.astro";
+
+interface Props {
+  label: string;
+  title: string;
+  lede?: string;
+  trail?: { href?: string; label: string }[];
+}
+const { label, title, lede, trail } = Astro.props;
+---
+
+<div class="page-head">
+  <div class="narrow">
+    {trail && <Breadcrumb trail={trail} />}
+    <span class="label">{label}</span>
+    <h1>{title}</h1>
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</div>

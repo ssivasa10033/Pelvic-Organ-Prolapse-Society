@@ -1,0 +1,168 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Icon from "../components/Icon.astro";
+import { url } from "../lib/url";
+import { pageSchema } from "../lib/schema";
+
+const trail = [{ href: "/", label: "Home" }, { label: "Find care" }];
+
+const directories = [
+  {
+    region: "United States",
+    href: "https://www.aptapelvichealth.org/ptlocator/",
+    name: "APTA Pelvic Health: find a pelvic physical therapist",
+  },
+  {
+    region: "United States",
+    href: "https://www.voicesforpfd.org/",
+    name: "Voices for Pelvic Floor Disorders, from the American Urogynecologic Society, including a provider finder",
+  },
+  {
+    region: "Canada",
+    href: "https://pelvichealthsolutions.ca/find-a-health-care-professional",
+    name: "Pelvic Health Solutions: find a health care professional",
+  },
+  {
+    region: "United Kingdom",
+    href: "https://thepogp.co.uk/patients/physiotherapists",
+    name: "Pelvic, Obstetric and Gynaecological Physiotherapy: find a physiotherapist",
+  },
+  {
+    region: "Australia",
+    href: "https://www.continence.org.au/",
+    name: "Continence Foundation of Australia, including a free helpline and service finder",
+  },
+  {
+    region: "Worldwide",
+    href: "https://www.yourpelvicfloor.org/",
+    name: "Your Pelvic Floor, patient leaflets from the International Urogynecological Association",
+  },
+];
+---
+
+<Base
+  title="Find care"
+  description="Who treats pelvic organ prolapse, how to get referred, and directories for finding a pelvic health physiotherapist or urogynecologist."
+  schema={pageSchema("/find-care/", "Find care", trail)}
+>
+  <PageHead
+    trail={trail}
+    label="Find care"
+    title="Finding the right care"
+    lede="Prolapse sits between several specialties, which is why so many women get passed around. Here is who does what, and how to get to the right person sooner."
+  />
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Who treats prolapse</h2>
+    </div>
+    <ul class="cards cards--3 wrap">
+      <li>
+        <div class="card">
+          <span class="icon-badge">
+            <Icon name="stethoscope" />
+          </span>
+          <h3>Family doctor or nurse practitioner</h3>
+          <p>
+            A good first stop. They can examine you, rule out other causes, start simple treatments,
+            and refer you on.
+          </p>
+        </div>
+      </li>
+      <li>
+        <div class="card">
+          <span class="icon-badge icon-badge--rose">
+            <Icon name="activity" />
+          </span>
+          <h3>Pelvic health physiotherapist</h3>
+          <p>
+            Assesses your pelvic floor and teaches you to train it properly. First line treatment
+            for most women. In many places you can book directly, without a referral.
+          </p>
+        </div>
+      </li>
+      <li>
+        <div class="card">
+          <span class="icon-badge icon-badge--sand">
+            <Icon name="users" />
+          </span>
+          <h3>Gynecologist or urogynecologist</h3>
+          <p>
+            Fits pessaries, offers surgery, and manages more complex cases. A urogynecologist has
+            extra training in pelvic floor disorders.
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <div class="narrow">
+    <h2>Getting the most from your first appointment</h2>
+    <ol class="steps">
+      <li>
+        <h3>Say the word "prolapse"</h3>
+        <p>
+          If you suspect it, say so. Describe what you feel, when it is worse, and how it affects
+          your life, work, exercise, and relationships.
+        </p>
+      </li>
+      <li>
+        <h3>Bring your list</h3>
+        <p>
+          Take your self check summary and your questions. It is easy to forget things once you are
+          in the room.
+        </p>
+      </li>
+      <li>
+        <h3>Ask about every option</h3>
+        <p>
+          Ask about physiotherapy and pessaries as well as surgery, and what would happen if you
+          waited. You are allowed to take time to decide.
+        </p>
+      </li>
+      <li>
+        <h3>Ask for a referral if you need one</h3>
+        <p>
+          If your symptoms are dismissed, it is reasonable to ask for a referral to a pelvic health
+          physiotherapist or a urogynecologist, or to seek a second opinion.
+        </p>
+      </li>
+    </ol>
+
+    <div class="actions actions--left">
+      <a class="btn" href={url("/symptoms/#selfcheck")}>
+        Do the self check
+      </a>
+      <a class="btn btn--quiet" href={url("/tools/appointment-questions/")}>
+        Build your question list
+      </a>
+    </div>
+
+    <h2>Directories by country</h2>
+    <p>
+      These professional bodies list practitioners with pelvic health training. We are not
+      affiliated with any of them and cannot vouch for individual practitioners.
+    </p>
+    <ul class="spaced">
+      {directories.map((d) => (
+        <li>
+          <strong>{d.region}.</strong>{" "}
+          <a href={d.href} rel="noopener noreferrer" target="_blank">
+            {d.name}
+            <span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="panel">
+      <h2>Choosing a surgeon</h2>
+      <p>
+        If you are considering surgery, it is reasonable to ask how often the surgeon performs the
+        operation they are recommending, what their results are, and whether they offer other
+        approaches too. A good surgeon will welcome those questions.
+      </p>
+    </div>
+  </div>
+</Base>

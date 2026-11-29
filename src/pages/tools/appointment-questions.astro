@@ -1,0 +1,217 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/tools/", label: "Tools" },
+  { label: "Appointment questions" },
+];
+
+const groups = [
+  {
+    heading: "About my diagnosis",
+    questions: [
+      "What type of prolapse do I have, and which organs are involved?",
+      "What stage is it, and what does that mean for me?",
+      "Could my symptoms be caused by anything else?",
+      "Is this likely to get worse, stay the same, or improve?",
+    ],
+  },
+  {
+    heading: "About treatment",
+    questions: [
+      "What are all of my options, including doing nothing for now?",
+      "Can you refer me to a pelvic health physiotherapist?",
+      "Would a pessary suit me, and who would fit and check it?",
+      "Would vaginal estrogen help in my situation?",
+      "If surgery is an option, which type, and why that one?",
+    ],
+  },
+  {
+    heading: "About surgery",
+    questions: [
+      "How many of these operations do you perform each year?",
+      "What are the chances of success, and of the prolapse coming back?",
+      "Will mesh be used? If so, why, and what are the risks?",
+      "What will recovery look like, and how long until I can work, drive, and lift?",
+      "How might this affect my bladder, bowels, and sex life?",
+    ],
+  },
+  {
+    heading: "About daily life",
+    questions: [
+      "Which exercise and activities are safe for me?",
+      "Is it safe to lift my children or grandchildren?",
+      "Can I still have sex? Will it be comfortable?",
+      "What should I do if my symptoms suddenly change?",
+    ],
+  },
+];
+---
+
+<Base
+  title="Appointment question builder"
+  description="Choose the questions that matter to you, add your own, and print or copy a list to take to your next prolapse appointment."
+  schema={pageSchema("/tools/appointment-questions/", "Appointment question builder", trail)}
+>
+  <PageHead
+    trail={trail}
+    label="Tools"
+    title="Walk in with your questions ready"
+    lede="Appointments go fast, and it is easy to forget what you meant to ask. Tick the questions that matter to you, add your own, then print or copy your list."
+  />
+
+  <div class="narrow">
+    <form class="tool no-print" id="qbuilder" novalidate>
+      <p class="privacy-note">
+        <Icon name="shield" size={18} />
+        Everything stays on this page. Nothing is saved or sent.
+      </p>
+
+      {groups.map((g, gi) => (
+        <fieldset>
+          <legend>{g.heading}</legend>
+          {g.questions.map((q, qi) => (
+            <label class="check-item" for={`q-${gi}-${qi}`}>
+              <input type="checkbox" id={`q-${gi}-${qi}`} value={q} />
+              <span>{q}</span>
+            </label>
+          ))}
+        </fieldset>
+      ))}
+
+      <div class="field">
+        <label for="q-own">
+          Your own questions <span class="req">(optional)</span>
+          <span class="hint">One per line. Include anything, however small it seems.</span>
+        </label>
+        <textarea id="q-own" rows="4"></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">
+          Make my list
+        </button>
+        <button type="reset" class="btn btn--quiet">
+          Clear
+        </button>
+      </div>
+      <noscript>
+        <p class="form-alt">
+          This builder needs scripting. You can print this page and circle the questions you want
+          instead.
+        </p>
+      </noscript>
+    </form>
+
+    <section id="q-result" class="feature-card" hidden aria-labelledby="q-result-h" tabindex="-1">
+      <h2 id="q-result-h" style="margin-top:0;">
+        My questions
+      </h2>
+      <ol id="q-list"></ol>
+      <p class="hint" style="color:var(--text-muted);font-size:0.85rem;">
+        Tip: put your top three questions first, and bring someone with you to take notes if you
+        can.
+      </p>
+      <div class="actions actions--left no-print">
+        <button type="button" class="btn" id="q-print">
+          Print
+        </button>
+        <button type="button" class="btn btn--quiet" id="q-copy">
+          Copy to clipboard
+        </button>
+      </div>
+      <p aria-live="polite" id="q-status" class="check-count"></p>
+    </section>
+
+    <div class="panel">
+      <h2>Not sure what kind of appointment you need?</h2>
+      <p>Our guide to finding care explains who treats prolapse and how to get referred.</p>
+      <p class="actions actions--left">
+        <a class="btn btn--quiet" href={url("/find-care/")}>
+          Finding care
+        </a>
+      </p>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById("qbuilder");
+      var result = document.getElementById("q-result");
+      var list = document.getElementById("q-list");
+      var status = document.getElementById("q-status");
+      if (!form) return;
+
+      function collect() {
+        var out = [];
+        form.querySelectorAll('input[type="checkbox"]:checked').forEach(function (b) {
+          out.push(b.value);
+        });
+        document
+          .getElementById("q-own")
+          .value.split("\n")
+          .map(function (s) {
+            return s.trim();
+          })
+          .filter(Boolean)
+          .forEach(function (s) {
+            out.push(s);
+          });
+        return out;
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var qs = collect();
+        list.innerHTML = "";
+        if (!qs.length) {
+          var li = document.createElement("li");
+          li.textContent = "No questions chosen yet. Tick a few above, or write your own.";
+          list.appendChild(li);
+        }
+        qs.forEach(function (q) {
+          var li = document.createElement("li");
+          li.textContent = q;
+          list.appendChild(li);
+        });
+        status.textContent = "";
+        result.hidden = false;
+        result.focus();
+      });
+
+      form.addEventListener("reset", function () {
+        result.hidden = true;
+        list.innerHTML = "";
+      });
+
+      document.getElementById("q-print").addEventListener("click", function () {
+        window.print();
+      });
+      document.getElementById("q-copy").addEventListener("click", function () {
+        var text = collect()
+          .map(function (q, i) {
+            return i + 1 + ". " + q;
+          })
+          .join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              status.textContent = "Copied. You can paste it into a note or message.";
+            },
+            function () {
+              status.textContent = "Copying was blocked. Select the list and copy it instead.";
+            },
+          );
+        } else {
+          status.textContent =
+            "Copying is not available here. Select the list and copy it instead.";
+        }
+      });
+    })();
+  </script>
+</Base>

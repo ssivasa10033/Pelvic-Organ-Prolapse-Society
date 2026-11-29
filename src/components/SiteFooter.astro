@@ -3,10 +3,78 @@ import { GROUP_URL, SITE, ADMIN_EMAIL, ADMIN_EMAIL_CONFIGURED } from "../config"
 import { url } from "../lib/url";
 
 const year = new Date().getFullYear();
+
+const columns = [
+  {
+    heading: "Learn",
+    links: [
+      { href: "/understanding/", label: "Understanding prolapse" },
+      { href: "/understanding/stages/", label: "Stages explained" },
+      { href: "/symptoms/", label: "Symptoms" },
+      { href: "/treatment/", label: "Treatment" },
+      { href: "/living-well/", label: "Living well" },
+      { href: "/questions/", label: "Common questions" },
+    ],
+  },
+  {
+    heading: "Tools",
+    links: [
+      { href: "/symptoms/#selfcheck", label: "Private self check" },
+      { href: "/living-well/pelvic-floor-exercises/#timer", label: "Exercise timer" },
+      { href: "/tools/appointment-questions/", label: "Appointment questions" },
+      { href: "/tools/glossary/", label: "Glossary" },
+      { href: "/find-care/", label: "Find care" },
+    ],
+  },
+  {
+    heading: "Society",
+    links: [
+      { href: "/about/", label: "About us" },
+      { href: "/community/", label: "Community" },
+      { href: "/community/stories/", label: "Stories" },
+      { href: "/resources/", label: "Resources" },
+      { href: "/contact/", label: "Contact" },
+      { href: "/privacy/", label: "Privacy" },
+    ],
+  },
+];
 ---
 
 <footer class="site-footer">
   <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">{SITE.name}</p>
+        <p>
+          Free, plain language information and a private community for women living with pelvic
+          organ prolapse.
+        </p>
+        <p>
+          <a href={GROUP_URL} rel="noopener noreferrer" target="_blank">
+            Facebook group<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
+          {ADMIN_EMAIL_CONFIGURED && (
+            <>
+              <br />
+              <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>
+            </>
+          )}
+        </p>
+      </div>
+      {columns.map((col) => (
+        <nav class="footer-col" aria-label={col.heading}>
+          <h2>{col.heading}</h2>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a href={url(l.href)}>{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+
     <p class="disclaimer">
       <strong>Please read:</strong> the information on this website is provided for general
       education and awareness. It is not medical advice, and it is not a substitute for diagnosis,
@@ -15,17 +83,6 @@ const year = new Date().getFullYear();
       pain, heavy bleeding, fever after surgery, or inability to urinate, seek medical care right
       away.
     </p>
-
-    <nav class="footer-nav" aria-label="Footer">
-      <a href={url("/about/")}>About</a>
-      <a href={url("/contact/")}>Contact</a>
-      <a href={url("/resources/")}>Resources</a>
-      <a href={url("/privacy/")}>Privacy</a>
-      <a href={GROUP_URL} rel="noopener noreferrer" target="_blank">
-        Facebook group
-      </a>
-      {ADMIN_EMAIL_CONFIGURED && <a href={`mailto:${ADMIN_EMAIL}`}>{ADMIN_EMAIL}</a>}
-    </nav>
 
     <p class="colophon">
       &copy; {year} {SITE.name}

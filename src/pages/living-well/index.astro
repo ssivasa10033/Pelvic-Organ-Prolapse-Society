@@ -1,0 +1,86 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [{ href: "/", label: "Home" }, { label: "Living well" }];
+
+const pages = [
+  {
+    href: "/living-well/pelvic-floor-exercises/",
+    icon: "activity",
+    tone: "",
+    title: "Pelvic floor exercises",
+    text: "How to find the right muscles, a simple routine, and a guided timer to follow along with.",
+  },
+  {
+    href: "/living-well/everyday-habits/",
+    icon: "sun",
+    tone: "icon-badge--sand",
+    title: "Everyday habits",
+    text: "Lifting, bowels, coughing, exercise, and weight. Small changes that take pressure off.",
+  },
+  {
+    href: "/living-well/pregnancy-and-postpartum/",
+    icon: "baby",
+    tone: "icon-badge--rose",
+    title: "Pregnancy and after birth",
+    text: "Why symptoms often appear after a baby, what usually improves, and when to get checked.",
+  },
+  {
+    href: "/living-well/menopause/",
+    icon: "leaf",
+    tone: "",
+    title: "Menopause",
+    text: "How falling estrogen affects pelvic tissue, and the treatments that genuinely help.",
+  },
+] as const;
+---
+
+<Base
+  title="Living well with prolapse"
+  description="Pelvic floor exercises, everyday habits, pregnancy, and menopause: practical ways to manage pelvic organ prolapse day to day."
+  schema={pageSchema("/living-well/", "Living well with prolapse", trail)}
+>
+  <PageHead
+    trail={trail}
+    label="Living well"
+    title="Life does not stop for prolapse"
+    lede="Most of what helps happens outside the doctor's office. These guides cover the everyday things that make a real difference, at every stage of life."
+  />
+
+  <section class="section">
+    <ul class="cards cards--2 wrap">
+      {pages.map((p) => (
+        <li>
+          <a class="card" href={url(p.href)}>
+            <span class={`icon-badge ${p.tone}`}>
+              <Icon name={p.icon} />
+            </span>
+            <h2>{p.title}</h2>
+            <p>{p.text}</p>
+            <span class="go">Read the guide</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="narrow">
+    <div class="panel">
+      <h2>A gentle reminder</h2>
+      <p>
+        Living well with prolapse is not about doing everything perfectly. Pick one or two things
+        that feel manageable, give them a few months, and notice what changes. A pelvic health
+        physiotherapist can tailor all of this to you.
+      </p>
+      <p class="actions actions--left">
+        <a class="btn btn--quiet" href={url("/find-care/")}>
+          Find a physiotherapist
+        </a>
+      </p>
+    </div>
+  </div>
+</Base>

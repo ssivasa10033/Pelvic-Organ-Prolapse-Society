@@ -49,3 +49,15 @@ export function isCurrent(navHref: string, pathname: string): boolean {
   };
   return strip(pathname) === strip(navHref);
 }
+
+/**
+ * True when `pathname` sits inside the section that `navHref` heads, for
+ * example /treatment/surgery/ inside /treatment/. Home never counts as a
+ * section, or it would be highlighted on every page.
+ */
+export function inSection(navHref: string, pathname: string): boolean {
+  if (navHref === "/") return false;
+  const base = BASE.endsWith("/") ? BASE.slice(0, -1) : BASE;
+  const path = base && pathname.startsWith(base) ? pathname.slice(base.length) : pathname;
+  return path.startsWith(navHref) && !isCurrent(navHref, pathname);
+}

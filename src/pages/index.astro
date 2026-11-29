@@ -1,28 +1,168 @@
 ---
 import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
 import { url } from "../lib/url";
+
+const tools = [
+  {
+    href: "/symptoms/#selfcheck",
+    icon: "list",
+    tone: "",
+    title: "Private self check",
+    text: "Two minutes, nothing stored or sent. Helps you decide whether it is worth talking to someone.",
+  },
+  {
+    href: "/living-well/pelvic-floor-exercises/#timer",
+    icon: "clock",
+    tone: "icon-badge--rose",
+    title: "Exercise timer",
+    text: "A guided squeeze and rest timer for pelvic floor exercises, at a pace you set.",
+  },
+  {
+    href: "/tools/appointment-questions/",
+    icon: "chat",
+    tone: "icon-badge--sand",
+    title: "Appointment questions",
+    text: "Build a printable list of questions so nothing gets forgotten in the exam room.",
+  },
+  {
+    href: "/tools/glossary/",
+    icon: "search",
+    tone: "",
+    title: "Plain language glossary",
+    text: "Cystocele, pessary, POP-Q. Every word your doctor might use, explained simply.",
+  },
+] as const;
+
+const learn = [
+  {
+    href: "/understanding/",
+    icon: "book",
+    title: "What is happening",
+    text: "The pelvic floor, the five types of prolapse, and why it happens.",
+  },
+  {
+    href: "/understanding/stages/",
+    icon: "layers",
+    title: "Stages explained",
+    text: "What stage 1 to stage 4 actually mean, and why the number is not the whole story.",
+  },
+  {
+    href: "/treatment/",
+    icon: "stethoscope",
+    title: "Treatment options",
+    text: "Physiotherapy, pessaries, surgery, recovery, and recurrence, explained honestly.",
+  },
+  {
+    href: "/living-well/",
+    icon: "leaf",
+    title: "Living well",
+    text: "Exercises, daily habits, pregnancy, and menopause, with practical guidance.",
+  },
+] as const;
 ---
 
 <Base
   title="You are not alone"
-  description="Plain language information and real community support for women with pelvic organ prolapse."
+  description="Plain language information, practical tools, and real community support for women with pelvic organ prolapse."
 >
-  <div class="hero">
-    <h1>You are not alone in this. And you never were.</h1>
-    <p class="lede">
-      Up to half of women who have given birth have some degree of pelvic organ prolapse. Most were
-      never told it could happen. This site exists to give you clear information, honest answers,
-      and a community of women who understand.
-    </p>
-    <div class="ornament" aria-hidden="true">
-      <i></i>
-    </div>
-  </div>
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="label">You are not alone</span>
+        <h1>
+          Prolapse is common. <em>Feeling lost</em> about it should not be.
+        </h1>
+        <p class="lede">
+          Up to half of women who have given birth have some degree of pelvic organ prolapse. Most
+          were never told it could happen. Here you will find clear information, practical tools,
+          and a community of women who understand.
+        </p>
+        <div class="actions">
+          <a class="btn" href={url("/symptoms/#selfcheck")}>
+            Take the private self check
+          </a>
+          <a class="btn btn--quiet" href={url("/understanding/")}>
+            Understand prolapse
+          </a>
+        </div>
+        <ul class="trust">
+          <li>
+            <Icon name="shield" size={18} /> Free and private
+          </li>
+          <li>
+            <Icon name="book" size={18} /> Plain language
+          </li>
+          <li>
+            <Icon name="heart" size={18} /> Backed by a real community
+          </li>
+        </ul>
+      </div>
 
-  <section class="band">
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-orb"></div>
+        <div class="hero-stack">
+          <div class="hero-card">
+            <h2>Is it worth talking to someone?</h2>
+            <ul class="mini-check">
+              <li>
+                <span class="box box--on">
+                  <Icon name="check" size={14} />
+                </span>
+                A feeling of heaviness or dragging
+              </li>
+              <li>
+                <span class="box box--on">
+                  <Icon name="check" size={14} />
+                </span>
+                Worse at the end of the day
+              </li>
+              <li>
+                <span class="box"></span> A bulge you can see or feel
+              </li>
+            </ul>
+          </div>
+          <div class="hero-card hero-card--offset">
+            <div class="hero-stat">
+              <strong>1 in 2</strong>
+              <p>women who have given birth show some prolapse on examination</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="facts-heading">
+    <h2 id="facts-heading" class="visually-hidden">
+      Key facts
+    </h2>
+    <div class="wrap">
+      <ul class="stats">
+        <li>
+          <strong>Up to 50%</strong>
+          <span>of women who have given birth show some degree of prolapse when examined</span>
+        </li>
+        <li>
+          <strong>3 to 6%</strong>
+          <span>have symptoms that noticeably affect daily life</span>
+        </li>
+        <li>
+          <strong>Many options</strong>
+          <span>from physiotherapy and pessaries to surgery, and doing nothing is valid too</span>
+        </li>
+        <li>
+          <strong>4,000 years</strong>
+          <span>of medical records. It is time we talked about it out loud</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="start-heading">
     <div class="section-head">
-      <span class="label">Where to begin</span>
-      <h2>Start wherever you are</h2>
+      <span class="label label--teal">Where to begin</span>
+      <h2 id="start-heading">Start wherever you are</h2>
       <p>Three ways in, depending on what brought you here today.</p>
     </div>
     <ul class="doors doors--3 wrap">
@@ -42,7 +182,7 @@ import { url } from "../lib/url";
           <span class="whisper">Start here if</span>
           <h2>You have just been diagnosed</h2>
           <p>
-            What is happening inside your body, the five types of prolapse, and every treatment
+            What is happening inside your body, the five types and the stages, and every treatment
             path, explained without jargon or alarm.
           </p>
           <span class="go">Understanding prolapse</span>
@@ -62,28 +202,90 @@ import { url } from "../lib/url";
     </ul>
   </section>
 
-  <div class="narrow">
+  <section class="section" aria-labelledby="tools-heading">
     <div class="section-head">
-      <span class="label">The short version</span>
-      <h2>What is pelvic organ prolapse?</h2>
+      <span class="label">Practical tools</span>
+      <h2 id="tools-heading">Tools that work for you, and stay private</h2>
+      <p>Everything runs in your browser. Nothing you enter is stored or sent anywhere.</p>
     </div>
-    <p>
-      Prolapse happens when the muscles and tissues that hold up your pelvic organs weaken or get
-      damaged. The bladder, uterus, rectum, or vagina can then shift downward and press into the
-      vaginal wall. Women describe it as heaviness, pressure, a dragging feeling, or a bulge.
-    </p>
-    <p>
-      <strong>It is common, it is treatable, and it is nothing to be ashamed of.</strong>
-    </p>
-    <p class="actions" style="margin-top:1.8rem;">
-      <a class="btn btn--quiet" href={url("/understanding/")}>
-        Learn what is happening
-      </a>
-    </p>
+    <ul class="cards cards--4 wrap">
+      {tools.map((t) => (
+        <li>
+          <a class="card" href={url(t.href)}>
+            <span class={`icon-badge ${t.tone}`}>
+              <Icon name={t.icon} />
+            </span>
+            <h3>{t.title}</h3>
+            <p>{t.text}</p>
+            <span class="go">Open</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <p class="pullquote">
-      Prolapse has been documented in medical texts for nearly four thousand years. It is time we
-      started talking about it out loud.
-    </p>
-  </div>
+  <section class="section section--tint" aria-labelledby="learn-heading">
+    <div class="section-head">
+      <span class="label label--teal">Learn</span>
+      <h2 id="learn-heading">Clear answers, at your own pace</h2>
+      <p>
+        Drawn from the Cleveland Clinic, Cochrane reviews, and peer reviewed urogynecology research.
+      </p>
+    </div>
+    <ul class="cards cards--4 wrap">
+      {learn.map((l) => (
+        <li>
+          <a class="card" href={url(l.href)}>
+            <span class="icon-badge">
+              <Icon name={l.icon} />
+            </span>
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+            <span class="go">Read</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="care-heading">
+    <div class="split">
+      <div>
+        <span class="label">Find care</span>
+        <h2 id="care-heading">The right specialist makes all the difference</h2>
+        <p>
+          Prolapse is treated by gynecologists, urogynecologists, and pelvic health
+          physiotherapists. Knowing who does what, and what to ask for, can save months of being
+          passed around.
+        </p>
+        <div class="actions actions--left">
+          <a class="btn" href={url("/find-care/")}>
+            How to find care
+          </a>
+          <a class="btn btn--quiet" href={url("/tools/appointment-questions/")}>
+            Prepare your questions
+          </a>
+        </div>
+      </div>
+      <div class="feature-card">
+        <h3>Three people who can help</h3>
+        <ul class="spaced">
+          <li>
+            <strong>Your family doctor.</strong> A good first stop for an examination and a
+            referral.
+          </li>
+          <li>
+            <strong>A pelvic health physiotherapist.</strong> Often the first line of treatment, and
+            in many places you can self refer.
+          </li>
+          <li>
+            <strong>A urogynecologist.</strong> A gynecologist with specialist training in pelvic
+            floor conditions and surgery.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <p class="pullquote">It is common, it is treatable, and it is nothing to be ashamed of.</p>
 </Base>

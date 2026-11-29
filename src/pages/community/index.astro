@@ -1,8 +1,8 @@
 ---
-import Base from "../layouts/Base.astro";
-import { GROUP_URL } from "../config";
-import { SITE } from "../config";
-import { absolute } from "../lib/url";
+import Base from "../../layouts/Base.astro";
+import { GROUP_URL } from "../../config";
+import { SITE } from "../../config";
+import { absolute, url } from "../../lib/url";
 
 const schema = [
   {
@@ -19,9 +19,14 @@ const schema = [
   description="Join the Pelvic Organ Prolapse Support Society, a free and private Facebook community for women with prolapse."
   schema={schema}
 >
+  <div class="page-head">
+    <div class="narrow">
+      <span class="label">Community</span>
+      <h1>Women who have already been where you are</h1>
+    </div>
+  </div>
+
   <div class="narrow">
-    <span class="label">Community</span>
-    <h1>Women who have already been where you are</h1>
     <p>
       The Pelvic Organ Prolapse Support Society started as a Facebook group and grew into what it is
       now. It is a place where women ask the questions they cannot ask anywhere else, about
@@ -52,6 +57,13 @@ const schema = [
           <strong>What is shared in the group stays in the group.</strong> Privacy is sacred here.
         </li>
       </ul>
+    </div>
+
+    <div class="callout">
+      <p>
+        <strong>Curious what other women have been through?</strong> Read some{" "}
+        <a href={url("/community/stories/")}>common journeys</a>, or share your own.
+      </p>
     </div>
 
     <p>It is free, it is private, and you will be welcomed.</p>

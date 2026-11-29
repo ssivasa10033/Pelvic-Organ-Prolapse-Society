@@ -12,7 +12,8 @@ import UtilityBar from "../components/UtilityBar.astro";
 import SiteNav from "../components/SiteNav.astro";
 import Closer from "../components/Closer.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE } from "../config";
+import Logo from "../components/Logo.astro";
+import { SITE, GROUP_URL } from "../config";
 import { url } from "../lib/url";
 
 interface Props {
@@ -34,7 +35,7 @@ const { title, description, schema, noindex, showCloser = true } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1d3327" />
+    <meta name="theme-color" content="#1d5e59" />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
     <link rel="sitemap" href={url("/sitemap-index.xml")} />
 
@@ -68,13 +69,24 @@ const { title, description, schema, noindex, showCloser = true } = Astro.props;
     <UtilityBar />
 
     <header class="site-header">
-      <a class="brand" href={url("/")}>
-        Pelvic Organ Prolapse
-        <br />
-        Support Society
-      </a>
-      <div class="brand-rule" aria-hidden="true"></div>
-      <p class="brand-sub">Information &middot; Answers &middot; Community</p>
+      <div class="header-inner">
+        <a class="brand" href={url("/")}>
+          <Logo />
+          <span class="brand-text">
+            <span class="brand-name">Pelvic Organ Prolapse Support Society</span>
+            <span class="brand-sub">Information &middot; Answers &middot; Community</span>
+          </span>
+        </a>
+        <a
+          class="btn btn--small btn--plum header-cta"
+          href={GROUP_URL}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Join the community
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </div>
     </header>
 
     <SiteNav />

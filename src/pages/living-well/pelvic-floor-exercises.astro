@@ -1,0 +1,317 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import PageNav from "../../components/PageNav.astro";
+import Icon from "../../components/Icon.astro";
+import { LIVING_SEQUENCE } from "../../config";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/living-well/", label: "Living well" },
+  { label: "Pelvic floor exercises" },
+];
+---
+
+<Base
+  title="Pelvic floor exercises"
+  description="How to find your pelvic floor muscles, a simple daily routine, and a free guided exercise timer. Nothing is stored or sent."
+  schema={pageSchema("/living-well/pelvic-floor-exercises/", "Pelvic floor exercises", trail, {
+    medical: true,
+  })}
+>
+  <PageHead
+    trail={trail}
+    label="Living well"
+    title="Pelvic floor exercises, step by step"
+    lede="Guided pelvic floor muscle training is a first choice treatment for prolapse. It is free, it is safe, and it works best when done regularly over a few months."
+  >
+    <p class="actions actions--left" style="margin-top:1.4rem;">
+      <a class="btn" href="#timer">
+        Jump to the timer
+      </a>
+    </p>
+  </PageHead>
+
+  <div class="narrow">
+    <h2>First, find the right muscles</h2>
+    <p>
+      Your pelvic floor is a sling of muscle that runs from your pubic bone at the front to your
+      tailbone at the back. To find it, sit or lie comfortably and imagine you are trying to stop
+      yourself passing wind and stop the flow of urine at the same time. That gentle squeeze and
+      lift, inward and upward, is the movement you are looking for.
+    </p>
+    <div class="callout">
+      <p>
+        <strong>Try not to:</strong> hold your breath, squeeze your buttocks or thighs, or push
+        down. Your tummy may tighten slightly just below the belly button, and that is fine.
+      </p>
+    </div>
+    <p>
+      Do not practise by stopping your urine flow regularly, as this can interfere with emptying
+      your bladder. Use it once, if at all, just to learn the feeling.
+    </p>
+
+    <h2>A simple daily routine</h2>
+    <ol class="steps">
+      <li>
+        <h3>Long holds, for strength</h3>
+        <p>
+          Squeeze and lift, then hold for as long as you can, up to 10 seconds. Relax fully for the
+          same amount of time. Repeat up to 10 times.
+        </p>
+      </li>
+      <li>
+        <h3>Quick squeezes, for reaction</h3>
+        <p>
+          Squeeze and lift quickly, hold for one second, then let go completely. Repeat up to 10
+          times.
+        </p>
+      </li>
+      <li>
+        <h3>Three times a day</h3>
+        <p>
+          Spread sessions across the day. Start lying down, which is easiest, then progress to
+          sitting and then standing as you get stronger.
+        </p>
+      </li>
+      <li>
+        <h3>Give it time</h3>
+        <p>
+          Most women notice a difference after three to five months of regular practice. Keep going
+          after that to hold on to the gains.
+        </p>
+      </li>
+    </ol>
+
+    <h2>The Knack: brace before you strain</h2>
+    <p>
+      Once you can find the muscles, practise squeezing them just before you cough, sneeze, laugh,
+      or lift. Physiotherapists call this "the Knack". It supports your pelvic organs at the exact
+      moment pressure rises, and it becomes automatic with practice.
+    </p>
+  </div>
+
+  <section class="section" id="timer" aria-labelledby="timer-heading">
+    <div class="narrow">
+      <div class="tool">
+        <span class="label label--teal">
+          <Icon name="clock" size={14} /> Guided timer
+        </span>
+        <h2 id="timer-heading" style="margin-top:0;">
+          Exercise timer
+        </h2>
+        <p>
+          Set your hold, rest, and number of repetitions, then follow along. Start with what feels
+          comfortable; even 3 seconds is a good beginning.
+        </p>
+        <p class="privacy-note">
+          <Icon name="shield" size={18} />
+          Runs entirely in your browser. Nothing is recorded.
+        </p>
+
+        <div class="timer-settings">
+          <div class="field">
+            <label for="t-hold">Hold (seconds)</label>
+            <input id="t-hold" type="number" min="1" max="10" value="5" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="t-rest">Rest (seconds)</label>
+            <input id="t-rest" type="number" min="1" max="20" value="5" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="t-reps">Repetitions</label>
+            <input id="t-reps" type="number" min="1" max="20" value="10" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="timer-face">
+          <div class="timer-ring" id="t-ring" data-phase="ready">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52" fill="none" stroke-width="10"></circle>
+              <circle
+                class="bar"
+                id="t-bar"
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="326.73"
+                stroke-dashoffset="0"
+              ></circle>
+            </svg>
+            <div class="timer-readout">
+              <span class="timer-phase" id="t-phase">
+                Ready
+              </span>
+              <span class="timer-seconds" id="t-seconds">
+                5
+              </span>
+              <span class="timer-rep" id="t-rep">
+                Rep 0 of 10
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <p class="visually-hidden" aria-live="assertive" id="t-live"></p>
+
+        <div class="actions">
+          <button type="button" class="btn" id="t-start">
+            Start
+          </button>
+          <button type="button" class="btn btn--quiet" id="t-reset">
+            Reset
+          </button>
+        </div>
+        <noscript>
+          <p class="form-alt">
+            The timer needs scripting. You can follow the routine above by counting slowly instead.
+          </p>
+        </noscript>
+      </div>
+    </div>
+  </section>
+
+  <div class="narrow">
+    <div class="urgent">
+      <h2>When to get help</h2>
+      <p>
+        If you cannot feel the muscles working, if exercises cause pain, or if nothing has changed
+        after three months of regular practice, see a pelvic health physiotherapist. Many women do
+        these exercises slightly wrong without realising it, and a single assessment can usually fix
+        that.
+      </p>
+      <p class="actions actions--left">
+        <a class="btn btn--quiet" href={url("/find-care/")}>
+          How to find a physiotherapist
+        </a>
+      </p>
+    </div>
+
+    <PageNav sequence={LIVING_SEQUENCE} current="/living-well/pelvic-floor-exercises/" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var $ = function (id) {
+        return document.getElementById(id);
+      };
+      var hold = $("t-hold"),
+        rest = $("t-rest"),
+        reps = $("t-reps");
+      var ring = $("t-ring"),
+        bar = $("t-bar"),
+        phaseEl = $("t-phase"),
+        secEl = $("t-seconds"),
+        repEl = $("t-rep"),
+        live = $("t-live");
+      var startBtn = $("t-start"),
+        resetBtn = $("t-reset");
+      if (!startBtn) return;
+
+      var CIRC = 326.73;
+      var timer = null;
+      var state = { phase: "ready", rep: 0, left: 0, total: 0 };
+
+      function num(el, min, max, fallback) {
+        var n = parseInt(el.value, 10);
+        if (isNaN(n)) return fallback;
+        return Math.min(max, Math.max(min, n));
+      }
+      function settings() {
+        return {
+          hold: num(hold, 1, 10, 5),
+          rest: num(rest, 1, 20, 5),
+          reps: num(reps, 1, 20, 10),
+        };
+      }
+      function say(text) {
+        live.textContent = "";
+        setTimeout(function () {
+          live.textContent = text;
+        }, 30);
+      }
+      function render() {
+        var s = settings();
+        var label = { ready: "Ready", hold: "Squeeze and hold", rest: "Relax", done: "Well done" };
+        phaseEl.textContent = label[state.phase];
+        ring.setAttribute("data-phase", state.phase);
+        secEl.textContent =
+          state.phase === "ready"
+            ? String(s.hold)
+            : state.phase === "done"
+              ? "✓"
+              : String(state.left);
+        repEl.textContent = "Rep " + state.rep + " of " + s.reps;
+        var frac = state.total ? state.left / state.total : 1;
+        if (state.phase === "done") frac = 0;
+        bar.setAttribute("stroke-dashoffset", String(CIRC * (1 - frac)));
+      }
+      function enter(phase) {
+        var s = settings();
+        state.phase = phase;
+        if (phase === "hold") {
+          state.rep += 1;
+          state.left = state.total = s.hold;
+          say("Squeeze and hold, rep " + state.rep);
+        } else if (phase === "rest") {
+          state.left = state.total = s.rest;
+          say("Relax");
+        } else if (phase === "done") {
+          stop();
+          lock(false);
+          say("Set complete. Well done.");
+          startBtn.textContent = "Start again";
+        }
+        render();
+      }
+      function tick() {
+        state.left -= 1;
+        if (state.left > 0) return render();
+        var s = settings();
+        if (state.phase === "hold") {
+          if (state.rep >= s.reps) enter("done");
+          else enter("rest");
+        } else if (state.phase === "rest") enter("hold");
+      }
+      function stop() {
+        if (timer) clearInterval(timer);
+        timer = null;
+      }
+      function lock(on) {
+        hold.disabled = rest.disabled = reps.disabled = on;
+      }
+
+      startBtn.addEventListener("click", function () {
+        if (timer) {
+          stop();
+          startBtn.textContent = "Resume";
+          say("Paused");
+          return;
+        }
+        if (state.phase === "ready" || state.phase === "done") {
+          state.rep = 0;
+          enter("hold");
+        }
+        lock(true);
+        startBtn.textContent = "Pause";
+        timer = setInterval(tick, 1000);
+      });
+      resetBtn.addEventListener("click", function () {
+        stop();
+        lock(false);
+        state = { phase: "ready", rep: 0, left: 0, total: 0 };
+        startBtn.textContent = "Start";
+        render();
+      });
+      [hold, rest, reps].forEach(function (el) {
+        el.addEventListener("input", render);
+      });
+      render();
+    })();
+  </script>
+</Base>

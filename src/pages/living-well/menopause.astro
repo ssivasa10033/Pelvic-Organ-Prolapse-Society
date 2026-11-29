@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import PageNav from "../../components/PageNav.astro";
+import { LIVING_SEQUENCE } from "../../config";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/living-well/", label: "Living well" },
+  { label: "Menopause" },
+];
+---
+
+<Base
+  title="Menopause and prolapse"
+  description="How menopause affects the pelvic floor, vaginal estrogen, and other treatments that help with prolapse symptoms."
+  schema={pageSchema("/living-well/menopause/", "Menopause and prolapse", trail, {
+    medical: true,
+  })}
+>
+  <PageHead
+    trail={trail}
+    label="Living well"
+    title="Menopause and your pelvic floor"
+    lede="Many women first notice prolapse around menopause, sometimes decades after giving birth. There are good reasons why, and good treatments too."
+  />
+
+  <div class="narrow">
+    <h2>What changes</h2>
+    <p>
+      Estrogen helps keep the tissues of the vagina, bladder, and pelvic floor thick, elastic, and
+      well supplied with blood. As estrogen falls around menopause, those tissues become thinner and
+      less springy. Weakness that was already there from childbirth can start to show, and dryness,
+      irritation, and urinary symptoms often appear at the same time.
+    </p>
+    <p>
+      This group of symptoms has a name: <strong>genitourinary syndrome of menopause</strong>. It is
+      very common and very treatable.
+    </p>
+
+    <h2>Vaginal estrogen</h2>
+    <p>
+      Low dose estrogen applied directly to the vagina, as a cream, tablet, gel, or ring, can
+      improve the health of the tissues. It does not reverse prolapse, but it can ease dryness and
+      irritation, reduce urinary urgency and infections, and make a pessary more comfortable.
+      Surgeons sometimes recommend it before and after prolapse surgery too.
+    </p>
+    <div class="callout">
+      <p>
+        Because the dose is very low and works locally, vaginal estrogen is considered safe for most
+        women, including many who cannot take hormone therapy by mouth. If you have had breast
+        cancer, talk it through with your specialist.
+      </p>
+    </div>
+
+    <h2>Other things that help</h2>
+    <ul class="spaced">
+      <li>
+        <strong>Pelvic floor exercises</strong> are just as useful after menopause as before. It is
+        never too late to start.
+      </li>
+      <li>
+        <strong>Vaginal moisturisers and lubricants</strong> help with dryness and comfort during
+        sex.
+      </li>
+      <li>
+        <strong>A pessary</strong> can be a good option at any age, and works well alongside vaginal
+        estrogen.
+      </li>
+      <li>
+        <strong>Body wide hormone therapy</strong> treats hot flushes and other symptoms, but it is
+        not a treatment for prolapse on its own.
+      </li>
+    </ul>
+
+    <div class="panel">
+      <h2>Bring it up, even if no one asks</h2>
+      <p>
+        Pelvic and vaginal symptoms often go unmentioned in menopause appointments. If dryness,
+        heaviness, leaking, or pain is affecting you, say so directly. These are health issues, not
+        just part of getting older.
+      </p>
+      <p class="actions actions--left">
+        <a class="btn btn--quiet" href={url("/tools/appointment-questions/")}>
+          Prepare your questions
+        </a>
+      </p>
+    </div>
+
+    <PageNav sequence={LIVING_SEQUENCE} current="/living-well/menopause/" />
+  </div>
+</Base>

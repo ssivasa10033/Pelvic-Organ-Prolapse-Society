@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import PageNav from "../../components/PageNav.astro";
+import { LIVING_SEQUENCE } from "../../config";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/living-well/", label: "Living well" },
+  { label: "Pregnancy and after birth" },
+];
+---
+
+<Base
+  title="Pregnancy and after birth"
+  description="Why prolapse symptoms often appear after having a baby, what tends to improve, and when to get checked."
+  schema={pageSchema("/living-well/pregnancy-and-postpartum/", "Pregnancy and after birth", trail, {
+    medical: true,
+  })}
+>
+  <PageHead
+    trail={trail}
+    label="Living well"
+    title="Pregnancy, birth, and your pelvic floor"
+    lede="Pregnancy and vaginal birth are the single biggest factors behind prolapse. If you are noticing changes after a baby, you are far from alone, and a lot of it can improve."
+  />
+
+  <div class="narrow">
+    <h2>Why it happens</h2>
+    <p>
+      During pregnancy, hormones soften your connective tissue and the growing baby adds weight onto
+      the pelvic floor. Vaginal birth then stretches the muscles and nerves a great deal,
+      particularly with a long pushing stage, a large baby, or an assisted birth using forceps.
+    </p>
+
+    <h2>The first months after birth</h2>
+    <p>
+      It is common to feel heaviness or notice a bulge in the weeks after giving birth. Tissues keep
+      healing for many months, and symptoms often improve a lot over the first year as muscles and
+      hormones recover, especially once breastfeeding ends.
+    </p>
+    <ul class="spaced">
+      <li>
+        <strong>Start pelvic floor exercises early.</strong> Gentle squeezes can usually begin in
+        the first days after birth, once any catheter is out and it feels comfortable.
+      </li>
+      <li>
+        <strong>Ease back into exercise.</strong> Build up gradually and leave high impact exercise
+        like running until at least three months, ideally after a pelvic health check.
+      </li>
+      <li>
+        <strong>Look after your bowels.</strong> Avoid straining, and ask about stool softeners if
+        needed, especially after stitches.
+      </li>
+      <li>
+        <strong>Ask for a postnatal check.</strong> Tell your doctor or midwife about any heaviness,
+        bulge, or leaking. In some countries, a postnatal pelvic health physiotherapy appointment is
+        routine; ask whether one is available to you.
+      </li>
+    </ul>
+
+    <div class="panel">
+      <h2>Thinking about another pregnancy?</h2>
+      <p>
+        Having prolapse does not mean you cannot have more children. Many women manage well with
+        pelvic floor training and, if needed, a pessary during pregnancy. If you are considering
+        surgery, it is usually best to wait until your family is complete, because a later pregnancy
+        and birth can undo a repair.
+      </p>
+      <p>
+        Talk to your obstetrician about how you might give birth next time. There is no single right
+        answer, and it is a decision to make together with the full picture.
+      </p>
+    </div>
+
+    <div class="urgent">
+      <h2>Get checked promptly if</h2>
+      <ul class="spaced">
+        <li>You cannot pass urine, or you are leaking faeces or cannot control wind</li>
+        <li>You have severe or worsening pain, a fever, or a wound that smells unpleasant</li>
+        <li>Symptoms are getting worse rather than better as the weeks go by</li>
+      </ul>
+    </div>
+
+    <p class="actions actions--left">
+      <a class="btn" href={url("/living-well/pelvic-floor-exercises/")}>
+        Start the exercises
+      </a>
+    </p>
+
+    <PageNav sequence={LIVING_SEQUENCE} current="/living-well/pregnancy-and-postpartum/" />
+  </div>
+</Base>

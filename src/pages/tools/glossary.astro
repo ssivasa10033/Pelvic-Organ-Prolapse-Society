@@ -1,0 +1,234 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import { pageSchema } from "../../lib/schema";
+import { SITE } from "../../config";
+import { absolute } from "../../lib/url";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/tools/", label: "Tools" },
+  { label: "Glossary" },
+];
+
+const terms: { term: string; say?: string; def: string }[] = [
+  {
+    term: "Anterior wall prolapse",
+    def: "Prolapse of the front wall of the vagina, usually because the bladder is pressing on it. Another name for a cystocele.",
+  },
+  {
+    term: "Apical prolapse",
+    def: "Prolapse at the top of the vagina, involving the uterus or, after a hysterectomy, the vaginal vault.",
+  },
+  {
+    term: "Colpocleisis",
+    say: "kol-po-KLY-sis",
+    def: "An obliterative surgery that closes the vagina to hold organs in place. Very effective and quick to recover from, but vaginal intercourse is no longer possible afterwards.",
+  },
+  {
+    term: "Colporrhaphy",
+    say: "kol-POR-a-fee",
+    def: "Surgery that repairs and tightens the front or back wall of the vagina using your own tissue.",
+  },
+  {
+    term: "Cystocele",
+    say: "SIS-toe-seel",
+    def: "Bladder prolapse, where the bladder presses into the front wall of the vagina. The most common type.",
+  },
+  {
+    term: "Enterocele",
+    say: "EN-ter-oh-seel",
+    def: "Prolapse of the small intestine into the space at the top or back of the vagina.",
+  },
+  {
+    term: "Genitourinary syndrome of menopause",
+    def: "Dryness, irritation, and urinary symptoms caused by lower estrogen after menopause. Often eased by vaginal estrogen.",
+  },
+  {
+    term: "Hymen",
+    def: "The ring of tissue just inside the vaginal opening. Doctors use it as the reference point when measuring prolapse.",
+  },
+  {
+    term: "Hysterectomy",
+    def: "Surgery to remove the uterus. Sometimes done as part of prolapse surgery, but not always needed.",
+  },
+  {
+    term: "Incomplete emptying",
+    def: "A feeling that your bladder or bowel has not fully emptied after going to the toilet. A common symptom of prolapse.",
+  },
+  {
+    term: "Kegel exercises",
+    say: "KAY-gul",
+    def: "Another name for pelvic floor muscle exercises, named after the gynecologist who popularised them.",
+  },
+  {
+    term: "The Knack",
+    def: "Squeezing your pelvic floor just before you cough, sneeze, or lift, to support your organs when pressure rises.",
+  },
+  {
+    term: "Levator ani",
+    say: "le-VAY-tor AY-nye",
+    def: "The main group of pelvic floor muscles. Injury to these muscles during birth increases the chance of prolapse.",
+  },
+  {
+    term: "Mesh",
+    def: "Synthetic material once widely used to reinforce prolapse repairs. Vaginal mesh for prolapse is now restricted or withdrawn in many countries because of complications. Mesh placed through the abdomen, as in sacrocolpopexy, is still used.",
+  },
+  {
+    term: "Obliterative surgery",
+    def: "Surgery that narrows or closes the vagina rather than rebuilding it. Colpocleisis is the main example.",
+  },
+  {
+    term: "Pelvic floor",
+    def: "The hammock of muscles, ligaments, and connective tissue that supports the bladder, uterus, and bowel.",
+  },
+  {
+    term: "Pelvic health physiotherapist",
+    def: "A physiotherapist with specialist training in the pelvic floor. Also called a pelvic floor physical therapist.",
+  },
+  {
+    term: "Perineum",
+    say: "peh-rih-NEE-um",
+    def: "The area of skin and muscle between the vaginal opening and the anus.",
+  },
+  {
+    term: "Pessary",
+    say: "PESS-a-ree",
+    def: "A small, removable device, usually made of silicone, placed in the vagina to support prolapsed organs. Comes in many shapes and sizes.",
+  },
+  {
+    term: "POP",
+    def: "Short for pelvic organ prolapse.",
+  },
+  {
+    term: "POP-Q",
+    def: "Pelvic Organ Prolapse Quantification. A standard way of measuring prolapse in centimetres and giving it a stage from 0 to 4.",
+  },
+  {
+    term: "Posterior wall prolapse",
+    def: "Prolapse of the back wall of the vagina, usually because the rectum is pressing on it. Another name for a rectocele.",
+  },
+  {
+    term: "Reconstructive surgery",
+    def: "Surgery that restores the organs to their usual position and keeps the vagina functional.",
+  },
+  {
+    term: "Rectocele",
+    say: "REK-toe-seel",
+    def: "Prolapse of the rectum into the back wall of the vagina. Can make bowel movements harder to complete.",
+  },
+  {
+    term: "Recurrence",
+    def: "Prolapse returning after treatment, either in the same place or in a different part of the vagina.",
+  },
+  {
+    term: "Sacrocolpopexy",
+    say: "SAY-kro-KOL-po-pex-ee",
+    def: "Surgery done through the abdomen, often by keyhole, that attaches the top of the vagina to the base of the spine using mesh. Very durable for apical prolapse.",
+  },
+  {
+    term: "Sacrospinous fixation",
+    def: "Vaginal surgery that stitches the top of the vagina or the cervix to a strong ligament in the pelvis.",
+  },
+  {
+    term: "Splinting",
+    def: "Pressing gently on the perineum or inside the vagina to help empty the bowel or bladder.",
+  },
+  {
+    term: "Stress urinary incontinence",
+    def: "Leaking urine when you cough, sneeze, laugh, or exercise. Often happens alongside prolapse.",
+  },
+  {
+    term: "Urogynecologist",
+    say: "YOOR-oh-guy-nuh-KOL-uh-jist",
+    def: "A gynecologist with additional specialist training in pelvic floor disorders, including prolapse and incontinence.",
+  },
+  {
+    term: "Uterine prolapse",
+    def: "When the uterus descends into the vaginal canal, or past the opening.",
+  },
+  {
+    term: "Vaginal estrogen",
+    def: "Low dose estrogen applied directly to the vagina as a cream, tablet, gel, or ring, to improve tissue health.",
+  },
+  {
+    term: "Vaginal vault prolapse",
+    def: "When the top of the vagina drops down after a hysterectomy.",
+  },
+];
+
+const schema = [
+  ...pageSchema("/tools/glossary/", "Glossary", trail),
+  {
+    "@type": "DefinedTermSet",
+    "@id": `${absolute("/tools/glossary/", SITE.url)}#terms`,
+    name: "Pelvic organ prolapse glossary",
+    hasDefinedTerm: terms.map((t) => ({
+      "@type": "DefinedTerm",
+      name: t.term,
+      description: t.def,
+    })),
+  },
+];
+---
+
+<Base
+  title="Glossary"
+  description="Plain language explanations of the medical terms you may hear about pelvic organ prolapse, from cystocele to sacrocolpopexy."
+  schema={schema}
+>
+  <PageHead
+    trail={trail}
+    label="Tools"
+    title="Plain language glossary"
+    lede="Medical words can make a conversation feel harder than it is. Search or browse the terms you are most likely to hear."
+  />
+
+  <div class="narrow">
+    <div class="glossary-search field">
+      <label for="g-search">Search the glossary</label>
+      <input id="g-search" type="search" autocomplete="off" aria-describedby="g-count" />
+      <span class="hint" id="g-count" aria-live="polite">
+        {terms.length} terms
+      </span>
+    </div>
+
+    <dl class="glossary" id="glossary">
+      {terms.map((t) => (
+        <div data-term={`${t.term} ${t.def}`.toLowerCase()}>
+          <dt>
+            {t.term}
+            {t.say && <small>say {t.say}</small>}
+          </dt>
+          <dd>{t.def}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var input = document.getElementById("g-search");
+      var count = document.getElementById("g-count");
+      var items = Array.prototype.slice.call(
+        document.querySelectorAll("#glossary > div[data-term]"),
+      );
+      if (!input) return;
+      input.addEventListener("input", function () {
+        var q = input.value.trim().toLowerCase();
+        var shown = 0;
+        items.forEach(function (el) {
+          var hit = !q || el.getAttribute("data-term").indexOf(q) !== -1;
+          el.hidden = !hit;
+          if (hit) shown++;
+        });
+        count.textContent =
+          shown === items.length
+            ? items.length + " terms"
+            : shown === 0
+              ? "No matching terms"
+              : shown + " of " + items.length + " terms";
+      });
+    })();
+  </script>
+</Base>

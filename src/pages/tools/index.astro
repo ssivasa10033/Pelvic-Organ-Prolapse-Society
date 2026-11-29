@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import Icon from "../../components/Icon.astro";
+import { url } from "../../lib/url";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [{ href: "/", label: "Home" }, { label: "Tools" }];
+
+const tools = [
+  {
+    href: "/symptoms/#selfcheck",
+    icon: "list",
+    tone: "",
+    title: "Private self check",
+    text: "Seven questions, two minutes. Helps you decide whether your symptoms are worth raising with a doctor, and gives you a list to take along.",
+  },
+  {
+    href: "/living-well/pelvic-floor-exercises/#timer",
+    icon: "clock",
+    tone: "icon-badge--rose",
+    title: "Exercise timer",
+    text: "A guided squeeze and relax timer, with spoken cues for screen readers. Set your own hold, rest, and repetitions.",
+  },
+  {
+    href: "/tools/appointment-questions/",
+    icon: "chat",
+    tone: "icon-badge--sand",
+    title: "Appointment questions",
+    text: "Pick the questions that matter to you, add your own, then print or copy a tidy list for your next appointment.",
+  },
+  {
+    href: "/tools/glossary/",
+    icon: "search",
+    tone: "",
+    title: "Glossary",
+    text: "Search plain language explanations of more than thirty terms you may hear from a doctor or physiotherapist.",
+  },
+] as const;
+---
+
+<Base
+  title="Tools"
+  description="Free, private tools for pelvic organ prolapse: a symptom self check, an exercise timer, an appointment question builder, and a glossary."
+  schema={pageSchema("/tools/", "Tools", trail, { type: "CollectionPage" })}
+>
+  <PageHead
+    trail={trail}
+    label="Tools"
+    title="Practical tools, completely private"
+    lede="Each of these runs entirely in your browser. Nothing you tick, type, or time is stored on our side or sent anywhere."
+  />
+
+  <section class="section">
+    <ul class="cards cards--2 wrap">
+      {tools.map((t) => (
+        <li>
+          <a class="card" href={url(t.href)}>
+            <span class={`icon-badge ${t.tone}`}>
+              <Icon name={t.icon} />
+            </span>
+            <h2>{t.title}</h2>
+            <p>{t.text}</p>
+            <span class="go">Open the tool</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>

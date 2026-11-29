@@ -188,8 +188,85 @@ describe("FAQ accordion", () => {
   });
 });
 
+describe("new tools", () => {
+  test("exercise timer runs, pauses, and resets", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/living-well/pelvic-floor-exercises/");
+    await page.fill("#t-hold", "2");
+    await page.fill("#t-rest", "1");
+    await page.fill("#t-reps", "2");
+    await page.locator("#t-start").click();
+    assert.match(await page.locator("#t-phase").textContent(), /Squeeze/);
+    assert.match(await page.locator("#t-rep").textContent(), /Rep 1 of 2/);
+    assert.ok(await page.locator("#t-hold").isDisabled(), "settings lock while running");
+    await page.waitForTimeout(5600);
+    assert.match(await page.locator("#t-phase").textContent(), /Well done/);
+    assert.ok(await page.locator("#t-hold").isEnabled(), "settings unlock when the set ends");
+    await page.locator("#t-reset").click();
+    assert.match(await page.locator("#t-phase").textContent(), /Ready/);
+    await page.close();
+  });
+
+  test("glossary search filters terms", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/tools/glossary/");
+    const all = await page.locator("#glossary > div").count();
+    await page.fill("#g-search", "pessary");
+    const shown = await page.locator("#glossary > div:not([hidden])").count();
+    assert.ok(shown > 0 && shown < all, `filtered to ${shown} of ${all}`);
+    await page.fill("#g-search", "zzzz");
+    assert.match(await page.locator("#g-count").textContent(), /No matching/);
+    await page.close();
+  });
+
+  test("question builder lists chosen and custom questions", async () => {
+    const page = await browser.newPage();
+    await page.goto(BASE + "/tools/appointment-questions/");
+    await page.locator('#qbuilder input[type="checkbox"]').nth(0).check();
+    await page.locator('#qbuilder input[type="checkbox"]').nth(3).check();
+    await page.fill("#q-own", "My own question\n\nAnother one");
+    await page.locator('#qbuilder button[type="submit"]').click();
+    assert.ok(await page.locator("#q-result").isVisible());
+    assert.equal(await page.locator("#q-list li").count(), 4);
+    await page.locator('#qbuilder button[type="reset"]').click();
+    assert.ok(!(await page.locator("#q-result").isVisible()));
+    await page.close();
+  });
+
+  test("tools never send anything", async () => {
+    const page = await browser.newPage();
+    const sent = [];
+    page.on("request", (r) => {
+      if (r.method() !== "GET") sent.push(r.url());
+    });
+    await page.goto(BASE + "/tools/appointment-questions/");
+    await page.locator('#qbuilder input[type="checkbox"]').nth(0).check();
+    await page.locator('#qbuilder button[type="submit"]').click();
+    await page.goto(BASE + "/tools/glossary/");
+    await page.fill("#g-search", "mesh");
+    await page.waitForTimeout(300);
+    assert.deepEqual(sent, []);
+    await page.close();
+  });
+});
+
 describe("accessibility", () => {
-  const pages = ["/", "/contact/", "/symptoms/", "/questions/", "/treatment/surgery/", "/404.html"];
+  const pages = [
+    "/",
+    "/contact/",
+    "/symptoms/",
+    "/questions/",
+    "/treatment/surgery/",
+    "/404.html",
+    "/understanding/stages/",
+    "/living-well/",
+    "/living-well/pelvic-floor-exercises/",
+    "/tools/",
+    "/tools/appointment-questions/",
+    "/tools/glossary/",
+    "/find-care/",
+    "/community/stories/",
+  ];
   for (const scheme of ["light", "dark"]) {
     for (const path of pages) {
       test(`${path} has no WCAG A or AA violations (${scheme})`, async () => {

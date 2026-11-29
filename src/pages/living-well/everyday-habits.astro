@@ -1,0 +1,148 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHead from "../../components/PageHead.astro";
+import PageNav from "../../components/PageNav.astro";
+import { LIVING_SEQUENCE } from "../../config";
+import { pageSchema } from "../../lib/schema";
+
+const trail = [
+  { href: "/", label: "Home" },
+  { href: "/living-well/", label: "Living well" },
+  { label: "Everyday habits" },
+];
+---
+
+<Base
+  title="Everyday habits"
+  description="Practical ways to reduce pressure on your pelvic floor: lifting, bowel habits, coughing, exercise, and weight."
+  schema={pageSchema("/living-well/everyday-habits/", "Everyday habits", trail, {
+    medical: true,
+  })}
+>
+  <PageHead
+    trail={trail}
+    label="Living well"
+    title="Small habits, less pressure"
+    lede="Anything that repeatedly pushes down on your pelvic floor can make prolapse symptoms worse. The good news is that most of those things can be changed."
+  />
+
+  <div class="narrow">
+    <nav class="toc" aria-labelledby="toc-h">
+      <h2 id="toc-h">On this page</h2>
+      <ol>
+        <li>
+          <a href="#bowels">Bowel habits</a>
+        </li>
+        <li>
+          <a href="#lifting">Lifting and carrying</a>
+        </li>
+        <li>
+          <a href="#cough">Coughing and sneezing</a>
+        </li>
+        <li>
+          <a href="#exercise">Staying active</a>
+        </li>
+        <li>
+          <a href="#weight">Weight</a>
+        </li>
+        <li>
+          <a href="#rest">Rest and timing</a>
+        </li>
+      </ol>
+    </nav>
+
+    <h2 id="bowels">Bowel habits</h2>
+    <p>
+      Straining on the toilet is one of the biggest everyday pressures on the pelvic floor, and
+      constipation is common with a rectocele. Softer, easier bowel movements help more than almost
+      anything else.
+    </p>
+    <ul class="spaced">
+      <li>
+        <strong>Fibre and fluids.</strong> Fruit, vegetables, oats, beans, and wholegrains, with
+        plenty of water through the day.
+      </li>
+      <li>
+        <strong>Raise your feet.</strong> A small footstool under your feet, knees above hips, and
+        leaning forward with a straight back, makes emptying easier.
+      </li>
+      <li>
+        <strong>Do not hold your breath and push.</strong> Breathe out gently, let your tummy relax
+        forward, and give it time.
+      </li>
+      <li>
+        <strong>Splinting.</strong> Some women with a rectocele find it helps to press gently on the
+        perineum or the back wall of the vagina to help empty. Ask your physiotherapist to show you.
+      </li>
+    </ul>
+
+    <h2 id="lifting">Lifting and carrying</h2>
+    <p>
+      You do not have to stop lifting altogether. How you lift matters as much as what you lift.
+    </p>
+    <ul class="spaced">
+      <li>Bend your knees, keep the load close to your body, and avoid twisting.</li>
+      <li>Gently squeeze your pelvic floor and breathe out as you lift. Never hold your breath.</li>
+      <li>
+        Split heavy loads: two lighter shopping bags instead of one heavy one, or more trips with
+        the laundry basket.
+      </li>
+      <li>Lift toddlers from a seated or kneeling position when you can.</li>
+    </ul>
+
+    <h2 id="cough">Coughing and sneezing</h2>
+    <p>
+      A persistent cough puts repeated downward force on the pelvic floor. If you smoke, stopping is
+      one of the most protective things you can do. Get a chronic cough, hay fever, or asthma
+      treated, and use the Knack: squeeze your pelvic floor just before you cough or sneeze.
+    </p>
+
+    <h2 id="exercise">Staying active</h2>
+    <p>
+      Exercise is good for you, and you do not need to give it up. Many women find that some
+      activities feel better than others.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="visually-hidden">
+          Activities and how they tend to feel with prolapse
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Usually comfortable</th>
+            <th scope="col">Worth trying with care</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Walking, swimming, cycling, Pilates, yoga, light weights</td>
+            <td>
+              Running, jumping, heavy lifting, high impact classes, and deep abdominal crunches
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      If an activity brings on heaviness or a bulge, it is not necessarily harmful, but it is a sign
+      to modify it. A pelvic health physiotherapist can help you return to the things you love,
+      sometimes with a pessary for support.
+    </p>
+
+    <h2 id="weight">Weight</h2>
+    <p>
+      Extra body weight increases pressure inside the abdomen. If you are carrying extra weight,
+      losing some can ease symptoms such as heaviness and leaking, though it may not change the
+      prolapse itself. Any loss helps, and it does not have to be dramatic.
+    </p>
+
+    <h2 id="rest">Rest and timing</h2>
+    <p>
+      Symptoms are often worse at the end of the day or after long periods on your feet. Lying down
+      for a short while, with your hips slightly raised, can relieve the heaviness. Planning
+      demanding tasks for the morning helps some women too.
+    </p>
+
+    <PageNav sequence={LIVING_SEQUENCE} current="/living-well/everyday-habits/" />
+  </div>
+</Base>
