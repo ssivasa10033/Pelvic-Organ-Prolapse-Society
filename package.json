@@ -11,7 +11,7 @@
     "format:check": "prettier --check .",
     "check:links": "node scripts/check-links.mjs",
     "verify": "npm run check && npm run format:check && npm run build && npm run check:links && node --test tests/*.test.mjs",
-    "verify:pages": "SITE_BASE=/Pelvic-Organ-Prolapse-Society-/ SITE_URL=https://ssivasa10033.github.io npm run build && SITE_BASE=/Pelvic-Organ-Prolapse-Society-/ npm run check:links",
+    "verify:pages": "SITE_BASE=/Pelvic-Organ-Prolapse-Society/ SITE_URL=https://ssivasa10033.github.io npm run build && SITE_BASE=/Pelvic-Organ-Prolapse-Society/ npm run check:links",
     "og": "node scripts/og-image.mjs",
     "test": "npm run build && node --test tests/*.test.mjs"
   },

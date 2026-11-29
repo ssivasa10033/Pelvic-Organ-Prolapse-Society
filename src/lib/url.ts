@@ -3,7 +3,7 @@
  *
  * The bug this exists to prevent: the site was written with root absolute
  * links ("/about/") but deployed to a GitHub *project* page, which serves
- * from "/Pelvic-Organ-Prolapse-Society-/". Every link and the
+ * from "/Pelvic-Organ-Prolapse-Society/". Every link and the
  * stylesheet returned 404 on the live site.
  *
  * Astro rewrites asset URLs for `base` automatically but leaves hand

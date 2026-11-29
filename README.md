@@ -31,7 +31,7 @@ group, content review date) is also in `src/config.ts`.
 
 - **Netlify:** every push to `main` deploys, using `netlify.toml`.
 - **GitHub Pages:** `.github/workflows/deploy.yml` publishes from `main` at
-  `/Pelvic-Organ-Prolapse-Society-/`. Run `npm run verify:pages` to
+  `/Pelvic-Organ-Prolapse-Society/`. Run `npm run verify:pages` to
   check that build locally.
 
 Internal links must use `url()` from [`src/lib/url.ts`](src/lib/url.ts) so
